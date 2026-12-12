@@ -74,6 +74,22 @@ jobs:
           name: airbeep-v${{ env.VERSION }}-unsigned
           path: ${{ runner.temp }}/airbeep-v${{ env.VERSION }}-unsigned.ipa
 
+      - name: Extract release notes
+        if: github.ref_type == 'tag'
+        run: |
+          python3 - <<'PYEOF'
+          import os, pathlib, re, sys
+          version = os.environ["VERSION"]
+          changelog = pathlib.Path("CHANGELOG.md").read_text()
+          match = re.search(
+              rf"(## \[{re.escape(version)}\].*?)(?=\n---\n\n## \[|\Z)",
+              changelog, re.S)
+          if not match:
+              sys.exit(f"No CHANGELOG section for {version}")
+          notes = pathlib.Path(os.environ["RUNNER_TEMP"]) / "release-notes.md"
+          notes.write_text(match.group(1).rstrip() + "\n")
+          PYEOF
+
       - name: Publish GitHub release
         # A manual run only uploads the unsigned-IPA artifact for testing;
         # only a tag push publishes a release.
@@ -83,7 +99,7 @@ jobs:
           tag_name: v${{ env.VERSION }}
           name: AirBeep v${{ env.VERSION }}
           target_commitish: ${{ github.sha }}
-          generate_release_notes: true
+          body_path: ${{ runner.temp }}/release-notes.md
           fail_on_unmatched_files: true
           files: ${{ runner.temp }}/airbeep-v${{ env.VERSION }}-unsigned.ipa
 
