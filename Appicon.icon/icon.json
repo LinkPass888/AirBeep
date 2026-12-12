@@ -8,11 +8,11 @@
           "name": "icon",
           "image-name-specializations": [
             {
-              "value": "icon-light.png"
+              "value": "icon-light.svg"
             },
             {
               "appearance": "dark",
-              "value": "icon-dark.png"
+              "value": "icon-dark.svg"
             }
           ],
           "blend-mode-specializations": [
