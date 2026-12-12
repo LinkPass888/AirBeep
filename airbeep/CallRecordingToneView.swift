@@ -71,7 +71,7 @@ struct AirBeepRootView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Locking marks the tone files as immutable, which is meant to keep the system from replacing the current tones. While they are locked, AirBeep cannot silence or restore the tones either. If unlocking ever fails, changing the system language may not restore the originals.")
+            Text("Locking keeps the system from replacing the current tones. After locking, changing the system language will not restore the original tones either. Unlock first to silence or restore the tones.")
         }
     }
 
@@ -271,7 +271,6 @@ struct AirBeepRootView: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Original tones are backed up before the first change.", systemImage: "archivebox")
             Label("Start and stop sounds are replaced with equal-length silence.", systemImage: "waveform.slash")
-            Label("Changing the system language will force the original tones back.", systemImage: "globe")
             Label(
                 "The periodic tone during a long recording lives on the read-only system volume and cannot be replaced.",
                 systemImage: "bell.slash"

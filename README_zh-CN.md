@@ -50,7 +50,6 @@ AirBeep 使用 hotd0g 沙盒逃逸，通过 VoiceShortcuts XPC 服务获得提�
 
 - 感谢 [AirliftSilence](https://github.com/YiHoooong/AirliftSilence) 提供的静音音频资源与替换方案研究。
 - 感谢 [hotd0g](https://github.com/lostfnm/hotd0g)（作者 Simon Münch，lostfnm）提供的用于访问提示音文件的沙盒逃逸方案。
-- 感谢 [Placard](https://github.com/frs0n/placard) 的贡献者提供的原始 iOS 项目结构。
 
 ## 许可证 / License
 

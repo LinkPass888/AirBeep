@@ -6,7 +6,6 @@
 "Silence the call-recording disclosure tones and restore the originals at any time." = "Silence the call-recording disclosure tones and restore the originals at any time.";
 "Original tones are backed up before the first change." = "Original tones are backed up before the first change.";
 "Start and stop sounds are replaced with equal-length silence." = "Start and stop sounds are replaced with equal-length silence.";
-"Changing the system language will force the original tones back." = "Changing the system language will force the original tones back.";
 "The periodic tone during a long recording lives on the read-only system volume and cannot be replaced." = "The periodic tone during a long recording lives on the read-only system volume and cannot be replaced.";
 "The recording tones are already silent." = "The recording tones are already silent.";
 "The recording tones were silenced." = "The recording tones were silenced.";
@@ -39,11 +38,9 @@
 "Open Source Acknowledgements" = "Open Source Acknowledgements";
 "Silent tone assets and replacement research." = "Silent tone assets and replacement research.";
 "Sandbox escape that grants AirBeep access to the tone files." = "Sandbox escape that grants AirBeep access to the tone files.";
-"Original iOS project that AirBeep is built on." = "Original iOS project that AirBeep is built on.";
 "Lock Tone Files?" = "Lock Tone Files?";
 "Lock" = "Lock";
 "Cancel" = "Cancel";
-"Locking marks the tone files as immutable, which is meant to keep the system from replacing the current tones. While they are locked, AirBeep cannot silence or restore the tones either. If unlocking ever fails, changing the system language may not restore the originals." = "Locking marks the tone files as immutable, which is meant to keep the system from replacing the current tones. While they are locked, AirBeep cannot silence or restore the tones either. If unlocking ever fails, changing the system language may not restore the originals.";
 "Lock tone files" = "Lock tone files";
 "The tone files are locked." = "The tone files are locked.";
 "The tone files are not locked." = "The tone files are not locked.";
@@ -58,3 +55,4 @@
 "The original recording tones are still in place." = "The original recording tones are still in place.";
 "Status unknown. Reopen AirBeep to detect it again." = "Status unknown. Reopen AirBeep to detect it again.";
 "The silence was written, but the result could not be verified automatically. Reopen AirBeep to confirm." = "The silence was written, but the result could not be verified automatically. Reopen AirBeep to confirm.";
+"Locking keeps the system from replacing the current tones. After locking, changing the system language will not restore the original tones either. Unlock first to silence or restore the tones." = "Locking keeps the system from replacing the current tones. After locking, changing the system language will not restore the original tones either. Unlock first to silence or restore the tones.";

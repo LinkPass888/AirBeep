@@ -50,7 +50,6 @@ For an unsigned IPA, run the `Release unsigned IPA` workflow in GitHub Actions. 
 
 - [AirliftSilence](https://github.com/YiHoooong/AirliftSilence) for the silent tone assets and replacement research.
 - [hotd0g](https://github.com/lostfnm/hotd0g) by Simon Münch (lostfnm) for the sandbox escape used to access the tone files.
-- [Placard](https://github.com/frs0n/placard) contributors for the original iOS project structure.
 
 ## License
 

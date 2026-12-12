@@ -47,11 +47,6 @@ struct AirBeepAboutView: View {
                         url: "https://github.com/lostfnm/hotd0g",
                         detail: String(localized: "Sandbox escape that grants AirBeep access to the tone files.")
                     )
-                    acknowledgement(
-                        "Placard",
-                        url: "https://github.com/frs0n/placard",
-                        detail: String(localized: "Original iOS project that AirBeep is built on.")
-                    )
                 }
 
                 Section("Runtime Log") {
