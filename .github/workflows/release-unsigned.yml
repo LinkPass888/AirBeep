@@ -2,8 +2,6 @@ name: Release unsigned IPA
 
 on:
   push:
-    branches:
-      - main
     tags:
       - "v*"
   workflow_dispatch:
@@ -17,7 +15,6 @@ concurrency:
 
 jobs:
   release:
-    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[release]')
     runs-on: xcode-27
     timeout-minutes: 30
 
@@ -68,9 +65,9 @@ jobs:
           path: ${{ runner.temp }}/airbeep-v${{ env.VERSION }}-unsigned.ipa
 
       - name: Publish GitHub release
-        # workflow_dispatch deliberately excluded: a manual run only uploads
-        # the unsigned-IPA artifact for testing, never publishes a release.
-        if: github.ref_type == 'tag' || contains(github.event.head_commit.message, '[release]')
+        # A manual run only uploads the unsigned-IPA artifact for testing;
+        # only a tag push publishes a release.
+        if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION }}
