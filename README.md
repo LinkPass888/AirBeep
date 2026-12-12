@@ -34,7 +34,7 @@ The home screen has a separate **Lock tone files** action. It marks the tone fil
 ## Requirements
 
 - A physical iPhone or iPad running one of the supported iOS/iPadOS releases:
-  - **iOS/iPadOS 18.1 – 27.3 RC** — later versions are not supported.
+  - **iOS/iPadOS 18.1 – 27.3 RC** — later versions are untested, but not blocked.
 - Xcode 27 or newer for local builds.
 - The provided GitHub Actions workflow builds an unsigned IPA in the cloud.
 

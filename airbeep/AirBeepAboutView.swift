@@ -30,7 +30,7 @@ struct AirBeepAboutView: View {
                         Text("Supported system: \(SystemCompatibility.supportedRangeDescription)")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
-                        Text("Later system versions cannot be supported.")
+                        Text("Later versions are untested, but not blocked.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }

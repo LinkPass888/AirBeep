@@ -34,7 +34,7 @@ AirBeep 使用 hotd0g 沙盒逃逸，通过 VoiceShortcuts XPC 服务获得提�
 ## 系统要求
 
 - 一台受支持的 iOS/iPadOS 系统的实体 iPhone 或 iPad：
-  - **iOS/iPadOS 18.1 – 27.3 RC** —— 之后的版本无法支持。
+  - **iOS/iPadOS 18.1 – 27.3 RC** —— 之后的版本未经测试，但不拦截。
 - 本地构建需 Xcode 27 或更高版本。
 - 仓库提供的 GitHub Actions 工作流可在云端构建 unsigned IPA。
 

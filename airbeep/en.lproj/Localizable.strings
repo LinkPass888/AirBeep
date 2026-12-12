@@ -26,7 +26,6 @@
 "iOS/iPadOS 18.1–27.3 RC" = "iOS/iPadOS 18.1–27.3 RC";
 "AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand." = "AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand.";
 "Supported system: %@" = "Supported system: %@";
-"Later system versions cannot be supported." = "Later system versions cannot be supported.";
 "Logs include file access and tone operations." = "Logs include file access and tone operations.";
 "Export Log" = "Export Log";
 "Clear Log" = "Clear Log";
@@ -56,3 +55,4 @@
 "Status unknown. Reopen AirBeep to detect it again." = "Status unknown. Reopen AirBeep to detect it again.";
 "The silence was written, but the result could not be verified automatically. Reopen AirBeep to confirm." = "The silence was written, but the result could not be verified automatically. Reopen AirBeep to confirm.";
 "Locking keeps the system from replacing the current tones. After locking, changing the system language will not restore the original tones either. Unlock first to silence or restore the tones." = "Locking keeps the system from replacing the current tones. After locking, changing the system language will not restore the original tones either. Unlock first to silence or restore the tones.";
+"Later versions are untested, but not blocked." = "Later versions are untested, but not blocked.";

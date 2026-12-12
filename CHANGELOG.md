@@ -7,56 +7,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [3.0.0] - 2026-12-12
 
 ### English / Changed
-- **New file-access backend.** Reading and writing the disclosure tones now
-  goes through the hotd0g sandbox escape: the app connects to the
-  VoiceShortcuts XPC service, then resolves a forged bookmark through the
-  LocalStorage provider to obtain access to the tone directory. The airlift
-  transport, the LocalDevVPN loopback, the pairing file, and the Wi-Fi
-  requirement are gone.
-- The supported range is now **iOS/iPadOS 18.1 – 27.3 RC**; anything above 27.3
-  is rejected. The 27.3 RC reports the same version number as the release, so
-  both are covered.
-- Files are read and written one at a time. The backup, silence, restore, and
-  tone-status flows are unchanged, and every write is still read back and
-  compared.
-- Errors now distinguish an unavailable XPC service from a denied file-access
-  grant, with matching English and Simplified Chinese messages.
+- **No setup needed anymore.** The pairing file, LocalDevVPN, and Wi-Fi
+  requirement are gone; silencing and restoring just work on the device.
+- The advertised supported range is **iOS/iPadOS 18.1 – 27.3 RC**. Later
+  versions are untested but not blocked.
+- **Home screen redesigned around two switches.** Silence and tone-file lock
+  sit in one card, and the app detects the current state automatically on
+  launch and when returning to the foreground. Originals are backed up
+  automatically before the first change.
 - The About page lists the open-source projects AirBeep builds on
-  (AirliftSilence, hotd0g, Placard) with links to their repositories.
-- **Experimental: lock the tone files.** A separate, risk-labelled action marks
-  the tone files as immutable (`UF_IMMUTABLE`), which is meant to keep the
-  system from replacing the current tones. Locking is never done as a side
-  effect of silencing, silence and restore refuse to run while the files are
-  locked, and an unlock action is offered next to it.
+  (AirliftSilence, hotd0g) with links to their repositories.
+- **Experimental: lock the tone files.** Locking keeps the system from
+  replacing the current tones. After locking, changing the system language
+  will not restore the original tones either; unlock first to silence or
+  restore.
 
 ### English / Removed
-- The airlift transport, the vendored AirliftFFI framework, and the
-  ZIPFoundation package reference.
-- Airlift setup, pairing-file import, LocalDevVPN handling, and the advanced
-  network-settings screen.
+- The manual tone-status check and manual backup; both are automatic now.
 
 ---
 
 ### 中文 / 变更
-- **全新的文件访问后端。** 读取和写入提示音改为通过 hotd0g 沙盒逃逸完成：
-  应用连接 VoiceShortcuts XPC 服务，再通过 LocalStorage provider 解析伪造的
-  bookmark，获得提示音目录的访问权限。airlift 传输、LocalDevVPN 回环、配对
-  文件和 Wi-Fi 依赖均已移除。
-- 支持范围调整为 **iOS/iPadOS 18.1 – 27.3 RC**，高于 27.3 的版本将被拒绝。
-  27.3 的 RC 与正式版系统版本号相同，两者都支持。
-- 逐个文件读取和写入；备份、静音、恢复和状态校验流程保持不变，每次写入后
-  仍会回读比对。
-- 错误提示会区分“XPC 服务不可用”与“未获得文件访问权限”，并提供对应的中英文
-  文案。
+- **不再需要任何设置。** 配对文件、LocalDevVPN 和 Wi-Fi 依赖均已移除，
+  静音和恢复在设备上直接可用。
+- 标注支持范围为 **iOS/iPadOS 18.1 – 27.3 RC**；之后的版本未经测试，
+  但不拦截。
+- **首页改为双开关。** 静音与锁定提示音文件在同一张卡片里，启动及切回
+  前台时自动检测当前状态。首次修改前自动备份原音。
 - 软件介绍页新增“开源项目致谢”，列出 AirBeep 所基于的开源项目
-  （AirliftSilence、hotd0g、Placard）及其仓库链接。
-- **实验性功能：锁定提示音文件。** 独立的带风险提示的操作，将提示音文件标记为
-  不可变（`UF_IMMUTABLE`），使系统无法更改当前提示音。锁定不会作为静音的附带
-  操作执行；文件锁定期间静音和恢复会拒绝运行，旁边提供解锁操作。
+  （AirliftSilence、hotd0g）及其仓库链接。
+- **实验性功能：锁定提示音文件。** 锁定后系统无法替换当前提示音，更改
+  系统语言也无法恢复原提示音；静音或恢复前必须先解锁。
 
 ### 中文 / 移除
-- airlift 传输层、内置的 AirliftFFI 框架和 ZIPFoundation 包引用。
-- Airlift 设置、配对文件导入、LocalDevVPN 处理和高级网络设置界面。
+- 手动校验提示音状态与手动备份；两者均改为自动。
 
 ---
 
