@@ -27,8 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the tone files as immutable (`UF_IMMUTABLE`), which is meant to keep the
   system from replacing the current tones. Locking is never done as a side
   effect of silencing, silence and restore refuse to run while the files are
-  locked, and an unlock action is offered next to it. This has not been
-  verified on a device.
+  locked, and an unlock action is offered next to it.
 
 ### English / Removed
 - The airlift transport, the vendored AirliftFFI framework, and the
@@ -53,8 +52,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   （AirliftSilence、hotd0g、Placard）及其仓库链接。
 - **实验性功能：锁定提示音文件。** 独立的带风险提示的操作，将提示音文件标记为
   不可变（`UF_IMMUTABLE`），使系统无法更改当前提示音。锁定不会作为静音的附带
-  操作执行；文件锁定期间静音和恢复会拒绝运行，旁边提供解锁操作。该功能尚未在
-  真机验证。
+  操作执行；文件锁定期间静音和恢复会拒绝运行，旁边提供解锁操作。
 
 ### 中文 / 移除
 - airlift 传输层、内置的 AirliftFFI 框架和 ZIPFoundation 包引用。

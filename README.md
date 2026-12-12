@@ -30,7 +30,6 @@ The home screen has a separate **Lock tone files** action. It marks the tone fil
 
 - Locking is a manual step; silencing the tones never locks them.
 - While the files are locked, silencing and restoring are refused until they are unlocked.
-- This has not been verified on a device. Whether the lock takes effect and whether the system honours it has to be confirmed by testing.
 
 ## Requirements
 
