@@ -4,6 +4,25 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.5] - 2026-12-13
+
+### English / Improved
+- **iCloud Drive hint.** If detection fails because the carrier bookmark
+  cannot be built, the home screen now suggests opening the Files app and
+  creating any folder or file in iCloud Drive, then trying again. A standing
+  note also reminds you to make sure iCloud Drive is turned on for the
+  system Files app.
+
+---
+
+### 中文 / 优化
+- **iCloud 云盘提示。** 因 carrier bookmark 无法建立导致检测失败时，首页
+  会提示打开「文件」App，在 iCloud 云盘里随便新建一个文件夹或文件后
+  再试；下方注释常驻提醒：请确保系统「文件」App 的 iCloud 云盘处于
+  开启状态。
+
+---
+
 ## [3.0.4] - 2026-12-12
 
 ### English / Improved
