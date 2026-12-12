@@ -98,10 +98,6 @@ struct AirBeepRootView: View {
             }
 
             Spacer(minLength: 0)
-
-            if service.isBusy {
-                ProgressView()
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -177,6 +173,13 @@ struct AirBeepRootView: View {
         }
         .padding(.horizontal, 16)
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+        .overlay {
+            if service.isBusy {
+                ProgressView()
+                    .padding(10)
+                    .background(.thinMaterial, in: .circle)
+            }
+        }
     }
 
     private var silenceBinding: Binding<Bool> {
