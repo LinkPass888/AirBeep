@@ -86,3 +86,16 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: ${{ runner.temp }}/airbeep-v${{ env.VERSION }}-unsigned.ipa
+
+      - name: Refresh the app source
+        # Tells LinkPass888/Sideload to pull the new release into its AltSource
+        # right away instead of waiting for the 12-hour poll. Best effort: a
+        # missing or expired token must never fail a release that is already
+        # published.
+        if: success() && github.ref_type == 'tag'
+        continue-on-error: true
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.SIDELOAD_TOKEN }}
+          repository: LinkPass888/Sideload
+          event-type: upstream-release
