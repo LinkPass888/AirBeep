@@ -39,7 +39,7 @@
 "Lock Tone Files?" = "Lock Tone Files?";
 "Lock" = "Lock";
 "Cancel" = "Cancel";
-"Lock tone files" = "Lock tone files";
+"Lock tone files" = "Lock cache after writing (prevent system write-back)";
 "The tone files are locked." = "The tone files are locked.";
 "The tone files are not locked." = "The tone files are not locked.";
 "The immutable flag was set on the tone files." = "The immutable flag was set on the tone files.";

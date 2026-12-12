@@ -39,7 +39,7 @@
 "Lock Tone Files?" = "锁定提示音文件？";
 "Lock" = "锁定";
 "Cancel" = "取消";
-"Lock tone files" = "锁定提示音文件";
+"Lock tone files" = "写入后锁定缓存（防系统写回）";
 "The tone files are locked." = "提示音文件已锁定。";
 "The tone files are not locked." = "提示音文件未锁定。";
 "The immutable flag was set on the tone files." = "已为提示音文件设置不可变标志。";
