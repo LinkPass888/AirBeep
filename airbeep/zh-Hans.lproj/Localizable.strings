@@ -26,7 +26,6 @@
 "iOS/iPadOS 18.1–27.3 RC" = "iOS/iPadOS 18.1–27.3 RC";
 "AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand." = "AirBeep 可备份通话录音提示音、将其静音，并按需恢复原音。";
 "Supported system: %@" = "支持的系统：%@";
-"Logs include file access and tone operations." = "日志包含文件访问和提示音操作记录。";
 "Export Log" = "导出日志";
 "Clear Log" = "清除日志";
 "Telegram Channel" = "Telegram 频道";
@@ -56,3 +55,9 @@
 "The silence was written, but the result could not be verified automatically. Reopen AirBeep to confirm." = "静音已写入，但未能自动校验结果。重新打开 AirBeep 即可确认。";
 "Locking keeps the system from replacing the current tones. After locking, changing the system language will not restore the original tones either. Unlock first to silence or restore the tones." = "锁定后系统无法替换当前提示音，更改系统语言也无法恢复原提示音。静音或恢复前必须先解锁。";
 "Later versions are untested, but not blocked." = "之后的版本未经测试，但不拦截。";
+"View Log" = "查看日志";
+"%d lines" = "%d 行";
+"Logs include file access and tone operations. When something fails, the log shows whether it is the signature, the system, or AirBeep." = "日志包含文件访问和提示音操作记录。出错时看日志即可判断是签名、系统还是 AirBeep 的问题。";
+"No log entries yet." = "暂无日志。";
+"Errors only" = "只看错误";
+"Refresh" = "刷新";

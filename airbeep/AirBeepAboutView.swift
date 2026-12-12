@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AirBeepAboutView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var logLineCount = AirBeepLog.shared.snapshot().count
 
     var body: some View {
         NavigationStack {
@@ -50,16 +51,28 @@ struct AirBeepAboutView: View {
                 }
 
                 Section("Runtime Log") {
-                    Label("Logs include file access and tone operations.", systemImage: "list.bullet.rectangle")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    NavigationLink {
+                        AirBeepLogView()
+                    } label: {
+                        HStack {
+                            Label("View Log", systemImage: "list.bullet.rectangle")
+                            Spacer()
+                            Text(logLineCountText)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                     ShareLink(item: AirBeepLog.shared.exportText()) {
                         Label("Export Log", systemImage: "square.and.arrow.up")
                     }
-                    Button("Clear Log", role: .destructive) {
+                    Button(role: .destructive) {
                         AirBeepLog.shared.clear()
+                        logLineCount = 0
+                    } label: {
+                        Label("Clear Log", systemImage: "trash")
                     }
-                    .font(.footnote)
+                } footer: {
+                    Text("Logs include file access and tone operations. When something fails, the log shows whether it is the signature, the system, or AirBeep.")
                 }
 
                 Section("Telegram Channel") {
@@ -74,6 +87,7 @@ struct AirBeepAboutView: View {
                 }
 
             }
+            .onAppear { logLineCount = AirBeepLog.shared.snapshot().count }
             .navigationTitle("About AirBeep")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -105,6 +119,10 @@ struct AirBeepAboutView: View {
         }
     }
 
+    private var logLineCountText: String {
+        String(format: String(localized: "%d lines"), logLineCount)
+    }
+
     /// Marketing version plus build number, e.g. `Version 3.0.0 (11)`.
     ///
     /// Built with String(format:) rather than SwiftUI interpolation so the
@@ -118,4 +136,78 @@ struct AirBeepAboutView: View {
 
 #Preview {
     AirBeepAboutView()
+}
+
+/// Read-only log browser: monospaced, selectable, error lines highlighted,
+/// with an errors-only filter so the cause of a failure is easy to spot.
+struct AirBeepLogView: View {
+    @State private var lines: [String] = []
+    @State private var errorsOnly = false
+
+    private var visibleLines: [(index: Int, line: String)] {
+        lines.enumerated()
+            .filter { !errorsOnly || Self.isError($0.element) }
+            .map { (index: $0.offset, line: $0.element) }
+    }
+
+    var body: some View {
+        Group {
+            if lines.isEmpty {
+                ContentUnavailableView(
+                    "No log entries yet.",
+                    systemImage: "list.bullet.rectangle"
+                )
+            } else {
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 4) {
+                            ForEach(visibleLines, id: \.index) { entry in
+                                Text(entry.line)
+                                    .font(.system(.caption, design: .monospaced))
+                                    .foregroundStyle(Self.isError(entry.line) ? .red : .primary)
+                                    .textSelection(.enabled)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    .id(entry.index)
+                            }
+                        }
+                        .padding(12)
+                    }
+                    .onAppear { scrollToBottom(proxy) }
+                    .onChange(of: lines.count) { scrollToBottom(proxy) }
+                }
+            }
+        }
+        .navigationTitle("Runtime Log")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                Toggle(isOn: $errorsOnly) {
+                    Label("Errors only", systemImage: "exclamationmark.triangle")
+                }
+                .toggleStyle(.button)
+                Button {
+                    lines = AirBeepLog.shared.snapshot()
+                } label: {
+                    Label("Refresh", systemImage: "arrow.clockwise")
+                }
+                ShareLink(item: AirBeepLog.shared.exportText()) {
+                    Label("Export Log", systemImage: "square.and.arrow.up")
+                }
+            }
+        }
+        .onAppear { lines = AirBeepLog.shared.snapshot() }
+    }
+
+    private func scrollToBottom(_ proxy: ScrollViewProxy) {
+        if let last = visibleLines.last {
+            proxy.scrollTo(last.index, anchor: .bottom)
+        }
+    }
+
+    private static func isError(_ line: String) -> Bool {
+        let lower = line.lowercased()
+        return line.contains("!!") || lower.contains("error")
+            || lower.contains("failed") || lower.contains("could not")
+            || lower.contains("unavailable") || lower.contains("interrupted")
+    }
 }
