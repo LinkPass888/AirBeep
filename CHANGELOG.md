@@ -4,6 +4,32 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.4] - 2026-12-12
+
+### English / Improved
+- **Much smaller app.** Switched to a traditional light/dark icon set; the
+  download shrinks from about 5.3 MB to about 260 KB.
+- **Clearer home screen.** The lock switch is now **Lock cache**, with
+  preventing system write-back explained in its subtitle, and a note to
+  always unlock the cache before uninstalling the app.
+- **Detection failures now explain themselves.** If the current tone state
+  cannot be detected, the home screen shows why the switches are unavailable
+  and links straight to the log.
+- Built with the iOS 27.1 SDK.
+
+---
+
+### 中文 / 优化
+- **包体积大幅减小。** 图标换回传统浅/深图标集，安装包从约 5.3 MB 降到
+  约 260 KB。
+- **首页文案更清楚。** 锁定开关改名为**锁定缓存**，防系统写回写在开关
+  小字里，并新增注释：卸载软件前一定要先解锁缓存。
+- **检测失败有明确提示。** 无法检测当前提示音状态时，首页会说明开关为什么
+  不可用，并可直达日志。
+- 采用 iOS 27.1 SDK 构建。
+
+---
+
 ## [3.0.3] - 2026-12-12
 
 ### English / Added
