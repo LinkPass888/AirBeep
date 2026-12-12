@@ -14,7 +14,7 @@
 "The original recording tones are already in place." = "The original recording tones are already in place.";
 "The original recording tones were restored." = "The original recording tones were restored.";
 "This device or system version is not supported." = "This device or system version is not supported.";
-"The system service that grants access to the recording tones is unavailable: %@. A common cause is a signature without the Siri entitlement (com.apple.developer.siri)." = "The system service that grants access to the recording tones is unavailable: %@. A common cause is a signature without the Siri entitlement (com.apple.developer.siri).";
+"The system service that grants access to the recording tones is unavailable: %@. The service may not be ready yet, or the connection was refused." = "The system service that grants access to the recording tones is unavailable: %@. The service may not be ready yet, or the connection was refused.";
 "Could not obtain access to the recording tone files: %@" = "Could not obtain access to the recording tone files: %@";
 "Could not read %@: %@" = "Could not read %@: %@";
 "Could not write %@: %@" = "Could not write %@: %@";

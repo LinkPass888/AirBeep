@@ -20,7 +20,7 @@ enum CallRecordingToneError: LocalizedError {
         case .unsupported:
             String(localized: "This device or system version is not supported.")
         case .xpcUnavailable(let reason):
-            String(format: String(localized: "The system service that grants access to the recording tones is unavailable: %@. A common cause is a signature without the Siri entitlement (com.apple.developer.siri)."), reason)
+            String(format: String(localized: "The system service that grants access to the recording tones is unavailable: %@. The service may not be ready yet, or the connection was refused."), reason)
         case .accessUnavailable(let reason):
             String(format: String(localized: "Could not obtain access to the recording tone files: %@"), reason)
         case .toneReadFailed(let name, let reason):

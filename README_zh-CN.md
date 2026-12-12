@@ -35,7 +35,8 @@ AirBeep 使用 hotd0g 沙盒逃逸，通过 VoiceShortcuts XPC 服务获得提�
 
 - 一台受支持的 iOS/iPadOS 系统的实体 iPhone 或 iPad：
   - **iOS/iPadOS 18.1 – 27.3 RC** —— 之后的版本未经测试，但不拦截。
-- 带 `com.apple.developer.siri` 权限的签名证书，并用 Esign 或同类侧载工具安装。
+- 任意签名证书（包括自签名证书），用 Esign 或同类侧载工具安装即可。
+  AirBeep 不需要额外权限；若连接失败，会先自动重试，仍失败再检查系统服务。
 - 本地构建需 Xcode 27 或更高版本。
 - 仓库提供的 GitHub Actions 工作流可在云端构建 unsigned IPA。
 

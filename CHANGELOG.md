@@ -12,33 +12,47 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   export. When something fails, the log shows whether it is the signature,
   the system, or AirBeep.
 - When the system connection fails, the log and the error message now report
-  the running signature, including whether the Siri entitlement is present.
+  how the app was signed. This is diagnostic only; the Siri entitlement is
+  not required.
+
+### English / Fixed
+- **Connection failure on iOS 26.1.** The hotd0g channel no longer treats a
+  control call as proof that the service is up. It sends the real bookmark
+  request immediately, retries the known connection combinations with a short
+  backoff, and remembers the one that works. A self-signed build needs no
+  extra entitlement; if the connection still fails, check whether the system
+  service is available.
 
 ---
 
 ### 中文 / 新增
 - **日志浏览。** 关于页可在应用内查看运行日志：错误行标红，可只看错误、
   刷新和导出。出错时看日志即可判断是签名、系统还是 AirBeep 的问题。
-- 系统连接失败时，日志和错误提示会报告当前签名信息，包括 Siri 权限
-  是否存在。
+- 系统连接失败时，日志和错误提示会报告当前签名信息，便于排查；
+  Siri 权限并非必需。
+
+### 中文 / 修复
+- **iOS 26.1 连接失败。** hotd0g 通道不再用控制调用判断服务是否可用，
+  而是直接发送真实的书签请求；失败时按已知的连接组合重试并短暂退避，
+  成功的组合会被记住。自签名构建不需要任何额外权限；若仍连不上，
+  再检查系统服务是否可用。
 
 ---
 
 ## [3.0.1] - 2026-12-12
 
 ### English / Fixed
-- The app signature now declares the `com.apple.developer.siri` entitlement.
-  Without it the system interrupted the connection AirBeep needs
-  (NSCocoaErrorDomain 4097) and every tone operation failed. Sign with a
-  certificate that carries this entitlement, using Esign or a similar
-  sideloading tool.
+- Removed the incorrect requirement for a `com.apple.developer.siri`
+  entitlement. hotd0g works with any certificate, including a self-signed
+  one; if the connection fails, AirBeep retries first and only then checks
+  whether the system service is available.
 
 ---
 
 ### 中文 / 修复
-- 应用签名现已声明 `com.apple.developer.siri` 权限。此前缺少该权限时，
-  系统会掐断 AirBeep 需要的连接（NSCocoaErrorDomain 4097），所有提示音
-  操作都会失败。请使用带该权限的证书，并用 Esign 或同类侧载工具签名安装。
+- 移除错误的 `com.apple.developer.siri` 权限要求。hotd0g 使用任意证书
+  （包括自签名证书）即可工作；若连接失败，会先自动重试，仍失败再检查
+  系统服务是否可用。
 
 ---
 
@@ -49,8 +63,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   requirement are gone; silencing and restoring just work on the device.
 - The advertised supported range is **iOS/iPadOS 18.1 – 27.3 RC**. Later
   versions are untested but not blocked.
-- Requires a signing certificate with the `com.apple.developer.siri`
-  entitlement, installed with Esign or a similar sideloading tool.
+- Installs with any signing certificate, including a self-signed one, using
+  Esign or a similar sideloading tool; no extra entitlement is needed.
 - **Home screen redesigned around two switches.** Silence and tone-file lock
   sit in one card, and the app detects the current state automatically on
   launch and when returning to the foreground. Originals are backed up
@@ -72,8 +86,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   静音和恢复在设备上直接可用。
 - 标注支持范围为 **iOS/iPadOS 18.1 – 27.3 RC**；之后的版本未经测试，
   但不拦截。
-- 需要带 `com.apple.developer.siri` 权限的签名证书，并用 Esign 或同类
-  侧载工具安装。
+- 使用任意签名证书（包括自签名证书）即可通过 Esign 或同类侧载工具安装，
+  不需要额外权限。
 - **首页改为双开关。** 静音与锁定提示音文件在同一张卡片里，启动及切回
   前台时自动检测当前状态。首次修改前自动备份原音。
 - 软件介绍页新增“开源项目致谢”，列出 AirBeep 所基于的开源项目
