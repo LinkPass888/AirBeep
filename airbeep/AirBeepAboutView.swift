@@ -44,6 +44,11 @@ struct AirBeepAboutView: View {
                         detail: String(localized: "Silent tone assets and replacement research.")
                     )
                     acknowledgement(
+                        "WCLab",
+                        url: "https://github.com/huami1314/WCLab",
+                        detail: String(localized: "Reference implementation and research.")
+                    )
+                    acknowledgement(
                         "hotd0g",
                         url: "https://github.com/lostfnm/hotd0g",
                         detail: String(localized: "Sandbox escape that grants AirBeep access to the tone files.")

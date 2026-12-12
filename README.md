@@ -35,10 +35,6 @@ The home screen has a separate **Lock tone files** action. It marks the tone fil
 
 - A physical iPhone or iPad running one of the supported iOS/iPadOS releases:
   - **iOS/iPadOS 18.1 – 27.3 RC** — later versions are untested, but not blocked.
-- Any signing certificate, including a self-signed one, installed with Esign
-  or a similar sideloading tool. AirBeep needs no extra entitlement; if the
-  connection fails, it retries first, and only then should you check whether
-  the system service is available.
 - Xcode 27 or newer for local builds.
 - The provided GitHub Actions workflow builds an unsigned IPA in the cloud.
 
