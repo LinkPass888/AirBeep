@@ -65,3 +65,4 @@
 "Always unlock the cache before uninstalling the app." = "卸载软件前一定要先解锁缓存。";
 "Could not detect the current tone state, so the switches are unavailable." = "无法检测当前提示音状态，开关暂时不可用。";
 "Try this: open the Files app, create any folder or file in iCloud Drive, then come back and try again." = "试试这个：打开「文件」App，在 iCloud 云盘里随便新建一个文件夹或文件，然后回来再试。";
+"Keep iCloud sync for the Files app turned on." = "请保持「文件」App 的 iCloud 同步开启。";

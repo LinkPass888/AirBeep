@@ -310,6 +310,7 @@ struct AirBeepRootView: View {
                 systemImage: "bell.slash"
             )
             Label("Always unlock the cache before uninstalling the app.", systemImage: "lock.open")
+            Label("Keep iCloud sync for the Files app turned on.", systemImage: "icloud")
         }
         .font(.footnote)
         .foregroundStyle(.secondary)
