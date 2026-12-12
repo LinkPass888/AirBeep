@@ -23,7 +23,7 @@ LITERAL_CALL = re.compile(
 INTERPOLATION = re.compile(r'\\\(')
 # Literals shown to the user that are proper nouns / brand names and must not be
 # translated. Everything else that reaches the UI needs a catalog entry.
-PROPER_NOUNS = {"AirBeep", "LocalDevVPN"}
+PROPER_NOUNS = {"AirBeep"}
 APP_DIR = "airbeep"
 
 

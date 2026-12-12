@@ -4,7 +4,6 @@ import UIKit
 struct AirBeepRootView: View {
     @StateObject private var service = CallRecordingToneService.shared
     @State private var showingAbout = false
-    @State private var showingAirliftSetup = false
 
     var body: some View {
         NavigationStack {
@@ -13,9 +12,6 @@ struct AirBeepRootView: View {
                     header
                     if let busyMessage = service.busyMessage {
                         busyWarning(message: busyMessage)
-                    }
-                    if service.needsAirliftSetup {
-                        airliftSetupCard
                     }
                     toneActions
                     details
@@ -40,11 +36,6 @@ struct AirBeepRootView: View {
         }
         .sheet(isPresented: $showingAbout) {
             AirBeepAboutView()
-        }
-        .sheet(isPresented: $showingAirliftSetup, onDismiss: {
-            service.refresh()
-        }) {
-            AirBeepAirliftSetupView()
         }
         .alert(
             "Operation Failed",
@@ -124,7 +115,7 @@ struct AirBeepRootView: View {
     }
 
     /// System version, then app name plus version, e.g.
-    /// `iOS 27.1  AirBeep v2.5.1 (9)`.
+    /// `iOS 27.3  AirBeep v3.0.0 (11)`.
     private var versionLine: String {
         let system = ProcessInfo.processInfo.operatingSystemVersion
         let platform = UIDevice.current.userInterfaceIdiom == .pad ? "iPadOS" : "iOS"
@@ -144,8 +135,7 @@ struct AirBeepRootView: View {
     /// Two independent actions instead of one switch: silence the tones, and
     /// either back up the originals (when no backup exists yet) or restore
     /// them. The current tone state is only shown through the manual status
-    /// check — detecting it needs a device read that is unreliable on some
-    /// iOS releases, so it never runs automatically.
+    /// check, so it never runs automatically.
     private var toneActions: some View {
         VStack(spacing: 14) {
             Button {
@@ -219,28 +209,6 @@ struct AirBeepRootView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .background(Color.red.opacity(0.12), in: .rect(cornerRadius: 16))
-    }
-
-    private var airliftSetupCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Label("Airlift Setup Required", systemImage: "link.badge.plus")
-                .font(.headline)
-
-            Text("Pair this iPhone and connect LocalDevVPN to allow AirBeep to access the recording tone files.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-
-            Button {
-                showingAirliftSetup = true
-            } label: {
-                Label("Open Airlift Setup", systemImage: "gearshape")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-        }
-        .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
     }
 
     private var details: some View {

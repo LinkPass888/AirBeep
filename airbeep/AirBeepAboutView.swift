@@ -2,7 +2,6 @@ import SwiftUI
 
 struct AirBeepAboutView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var showingAdvanced = false
 
     var body: some View {
         NavigationStack {
@@ -37,19 +36,8 @@ struct AirBeepAboutView: View {
                     }
                 }
 
-                Section("Advanced") {
-                    Button {
-                        showingAdvanced = true
-                    } label: {
-                        Label("Advanced Settings", systemImage: "slider.horizontal.3")
-                    }
-                    Text("Set a custom device IP for the loopback connection, and inspect the live network interfaces.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-
                 Section("Runtime Log") {
-                    Label("Logs include pairing, tunnel and AirLift file operations.", systemImage: "list.bullet.rectangle")
+                    Label("Logs include file access and tone operations.", systemImage: "list.bullet.rectangle")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                     ShareLink(item: AirBeepLog.shared.exportText()) {
@@ -82,13 +70,10 @@ struct AirBeepAboutView: View {
                     }
                 }
             }
-            .sheet(isPresented: $showingAdvanced) {
-                AirBeepAdvancedSettingsView()
-            }
         }
     }
 
-    /// Marketing version plus build number, e.g. `Version 2.5.1 (9)`.
+    /// Marketing version plus build number, e.g. `Version 3.0.0 (11)`.
     ///
     /// Built with String(format:) rather than SwiftUI interpolation so the
     /// lookup key is the literal "%@" form present in both catalogs.

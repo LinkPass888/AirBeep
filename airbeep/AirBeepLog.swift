@@ -2,8 +2,8 @@ import Foundation
 
 /// Thread-safe runtime log collector.
 ///
-/// The Rust/FFI layer calls the C log callback from arbitrary threads, so
-/// writes are guarded by a lock and the UI drains the buffer on demand.
+/// The hotd0g shim calls its log callback from arbitrary threads, so writes
+/// are guarded by a lock and the UI drains the buffer on demand.
 final class AirBeepLog {
     static let shared = AirBeepLog()
 
@@ -53,18 +53,18 @@ final class AirBeepLog {
     }
 }
 
-/// Non-capturing C callback so it can be passed to the Airlift FFI as a
-/// function pointer. Rust calls it with a NUL-terminated message string.
-private let alLogBridge: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<CChar>?) -> Void = { _, msg in
-    guard let msg = msg else { return }
-    AirBeepLog.shared.append(String(cString: msg))
+/// Non-capturing C callback so it can be passed to the hotd0g shim as a
+/// function pointer. The shim calls it with a NUL-terminated message string.
+private let hotd0gLogBridge: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<CChar>?) -> Void = { _, message in
+    guard let message = message else { return }
+    AirBeepLog.shared.append(String(cString: message))
 }
 
 extension AirBeepLog {
-    /// The C callback to hand to `al_exploit_read_file` / `al_exploit_write_dir`.
-    /// `@convention(c)` function types are Sendable, so it can be nonisolated and
-    /// passed from AirliftToneTransport's nonisolated static helpers.
-    nonisolated static var ffiCallback: @convention(c) (UnsafeMutableRawPointer?, UnsafePointer<CChar>?) -> Void {
-        alLogBridge
+    /// Installs the shim's diagnostic logger. Called once at launch.
+    /// `@convention(c)` function types are Sendable, so this can be nonisolated
+    /// and installed from the app's main actor.
+    nonisolated static func installHotd0gLogger() {
+        hd_set_logger(hotd0gLogBridge)
     }
 }

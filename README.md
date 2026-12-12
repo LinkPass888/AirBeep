@@ -11,23 +11,22 @@ AirBeep is an iOS utility that silences the built-in call-recording disclosure t
 - The originals can be backed up before any change; the backup is kept and never overwritten.
 - File read-back verification after every write.
 - One-tap restoration from the local backup.
-- Advanced settings with a custom device IP and a live network-interface table for the loopback connection.
 - English and Simplified Chinese UI.
 
 ## How it works
 
-AirBeep requests scoped container access for these system files:
+AirBeep uses the hotd0g sandbox escape to obtain access to the tone directory through the VoiceShortcuts XPC service, then reads and writes these system files directly:
 
-- `/var/mobile/Library/CallServices/Greetings/default/StartDisclosureWithTone.m4a`
-- `/var/mobile/Library/CallServices/Greetings/default/StartDisclosure.caf` (not shipped on every iOS release — skipped when absent)
-- `/var/mobile/Library/CallServices/Greetings/default/StopDisclosure.caf`
+- `/private/var/mobile/Library/CallServices/Greetings/default/StartDisclosureWithTone.m4a`
+- `/private/var/mobile/Library/CallServices/Greetings/default/StartDisclosure.caf` (not shipped on every iOS release — skipped when absent)
+- `/private/var/mobile/Library/CallServices/Greetings/default/StopDisclosure.caf`
 
 The replacement files are based on the silent assets from AirliftSilence and keep the original durations. Backups are stored in the app's Documents directory under `AirBeepBackups`.
 
 ## Requirements
 
 - A physical iPhone or iPad running one of the supported iOS/iPadOS releases:
-  - **iOS/iPadOS 18.0 – 27.2 B2** — later versions are not supported.
+  - **iOS/iPadOS 18.1 – 27.3 RC** — later versions are not supported.
 - Xcode 27 or newer for local builds.
 - The provided GitHub Actions workflow builds an unsigned IPA in the cloud.
 
@@ -39,19 +38,11 @@ Open `airbeep.xcodeproj`, select the `airbeep` target, set your signing team, an
 
 For an unsigned IPA, run the `Release unsigned IPA` workflow in GitHub Actions. The artifact is named `airbeep-v<version>-unsigned.ipa`.
 
-### Custom connection target
-
-Set the `AIRLIFT_TARGET_HOST` build setting to LocalDevVPN's **Device IP** (default: `10.7.0.1`). The app configures the native library once at startup, so setup checks and tone operations use the same target without resetting it before each file operation.
-
-First rebuild the patched native library with `scripts/build-airlift-xcframework.sh`, then build Release with `DEVELOPMENT_TEAM=<team> AIRLIFT_TARGET_HOST=<peer IP>`.
-
-On iOS 26.4 and later, legacy Lockdown loopback connections also depend on the physical Wi-Fi subnet. Configure both LocalDevVPN addresses for the actual network, check for address conflicts, and use precise routes rather than changing an existing proxy configuration. Reconfigure after changing Wi-Fi subnets. Target selection alone does not guarantee system-file access or successful tone replacement.
-
 ## Credits
 
 - [AirliftSilence](https://github.com/YiHoooong/AirliftSilence) for the silent tone assets and replacement research.
-- [airlift](https://github.com/0xjohnnydev/airlift) by 0xjohnny for the AirTraffic and Airlock research retained in the project dependencies.
-- [Placard](https://github.com/frs0n/placard) contributors for the original iOS project structure and container-access implementation.
+- [hotd0g](https://github.com/lostfnm/hotd0g) by Simon Münch (lostfnm) for the sandbox escape used to access the tone files.
+- [Placard](https://github.com/frs0n/placard) contributors for the original iOS project structure.
 
 ## License
 

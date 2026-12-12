@@ -30,12 +30,6 @@ jobs:
         with:
           xcode-version: "27.0"
 
-      - name: Build patched AirliftFFI
-        run: bash scripts/build-airlift-xcframework.sh
-
-      - name: Verify vendored Airlift
-        run: bash scripts/verify-airlift.sh
-
       - name: Read app version
         run: |
           VERSION=$(sed -n 's/.*MARKETING_VERSION = \([^;]*\);/\1/p' airbeep.xcodeproj/project.pbxproj | head -n 1)
@@ -57,9 +51,6 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
-
-      - name: Verify archived Airlift integration
-        run: bash scripts/verify-airlift.sh "$RUNNER_TEMP/airbeep.xcarchive/Products/Applications/airbeep.app" "$VERSION"
 
       - name: Package unsigned IPA
         run: |

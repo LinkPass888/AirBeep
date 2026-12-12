@@ -4,6 +4,50 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.0] - 2026-12-12
+
+### English / Changed
+- **New file-access backend.** Reading and writing the disclosure tones now
+  goes through the hotd0g sandbox escape: the app connects to the
+  VoiceShortcuts XPC service, then resolves a forged bookmark through the
+  LocalStorage provider to obtain access to the tone directory. The airlift
+  transport, the LocalDevVPN loopback, the pairing file, and the Wi-Fi
+  requirement are gone.
+- The supported range is now **iOS/iPadOS 18.1 – 27.3 RC**; later versions are
+  rejected. The 27.3 RC reports the same version number as the release, so
+  27.3.x is accepted and 27.4 and later are not.
+- Files are read and written one at a time. The backup, silence, restore, and
+  tone-status flows are unchanged, and every write is still read back and
+  compared.
+- Errors now distinguish an unavailable XPC service from a denied file-access
+  grant, with matching English and Simplified Chinese messages.
+
+### English / Removed
+- The airlift transport, the vendored AirliftFFI framework, and the
+  ZIPFoundation package reference.
+- Airlift setup, pairing-file import, LocalDevVPN handling, and the advanced
+  network-settings screen.
+
+---
+
+### 中文 / 变更
+- **全新的文件访问后端。** 读取和写入提示音改为通过 hotd0g 沙盒逃逸完成：
+  应用连接 VoiceShortcuts XPC 服务，再通过 LocalStorage provider 解析伪造的
+  bookmark，获得提示音目录的访问权限。airlift 传输、LocalDevVPN 回环、配对
+  文件和 Wi-Fi 依赖均已移除。
+- 支持范围调整为 **iOS/iPadOS 18.1 – 27.3 RC**，更高版本将被拒绝。27.3 的
+  RC 与正式版系统版本号相同，因此按 27.3.x 放行，27.4 及以上不支持。
+- 逐个文件读取和写入；备份、静音、恢复和状态校验流程保持不变，每次写入后
+  仍会回读比对。
+- 错误提示会区分“XPC 服务不可用”与“未获得文件访问权限”，并提供对应的中英文
+  文案。
+
+### 中文 / 移除
+- airlift 传输层、内置的 AirliftFFI 框架和 ZIPFoundation 包引用。
+- Airlift 设置、配对文件导入、LocalDevVPN 处理和高级网络设置界面。
+
+---
+
 ## [2.5.2] - 2026-10-19
 
 ### English / Added
