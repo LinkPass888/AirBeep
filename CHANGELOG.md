@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   requirement are gone; silencing and restoring just work on the device.
 - The advertised supported range is **iOS/iPadOS 18.1 – 27.3 RC**. Later
   versions are untested but not blocked.
+- Requires a signing certificate with the `com.apple.developer.siri`
+  entitlement, installed with Esign or a similar sideloading tool.
 - **Home screen redesigned around two switches.** Silence and tone-file lock
   sit in one card, and the app detects the current state automatically on
   launch and when returning to the foreground. Originals are backed up
@@ -32,6 +34,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   静音和恢复在设备上直接可用。
 - 标注支持范围为 **iOS/iPadOS 18.1 – 27.3 RC**；之后的版本未经测试，
   但不拦截。
+- 需要带 `com.apple.developer.siri` 权限的签名证书，并用 Esign 或同类
+  侧载工具安装。
 - **首页改为双开关。** 静音与锁定提示音文件在同一张卡片里，启动及切回
   前台时自动检测当前状态。首次修改前自动备份原音。
 - 软件介绍页新增“开源项目致谢”，列出 AirBeep 所基于的开源项目
