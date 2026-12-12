@@ -4,6 +4,24 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.1] - 2026-12-12
+
+### English / Fixed
+- The app signature now declares the `com.apple.developer.siri` entitlement.
+  Without it the system interrupted the connection AirBeep needs
+  (NSCocoaErrorDomain 4097) and every tone operation failed. Sign with a
+  certificate that carries this entitlement, using Esign or a similar
+  sideloading tool.
+
+---
+
+### 中文 / 修复
+- 应用签名现已声明 `com.apple.developer.siri` 权限。此前缺少该权限时，
+  系统会掐断 AirBeep 需要的连接（NSCocoaErrorDomain 4097），所有提示音
+  操作都会失败。请使用带该权限的证书，并用 Esign 或同类侧载工具签名安装。
+
+---
+
 ## [3.0.0] - 2026-12-12
 
 ### English / Changed
