@@ -4,16 +4,15 @@ import UIKit
 struct AirBeepRootView: View {
     @StateObject private var service = CallRecordingToneService.shared
     @State private var showingAbout = false
+    @State private var confirmingLock = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 24) {
                     header
-                    if let busyMessage = service.busyMessage {
-                        busyWarning(message: busyMessage)
-                    }
                     toneActions
+                    fileLock
                     details
                 }
                 .padding(20)
@@ -88,6 +87,17 @@ struct AirBeepRootView: View {
         } message: {
             Text(service.verificationMessage ?? "")
         }
+        .alert(
+            "Lock Tone Files?",
+            isPresented: $confirmingLock
+        ) {
+            Button("Lock", role: .destructive) {
+                Task { await service.lockTones() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Locking marks the tone files as immutable, which is meant to keep the system from replacing the current tones. While they are locked, AirBeep cannot silence or restore the tones either. If unlocking ever fails, changing the system language may not restore the originals.")
+        }
     }
 
     private var header: some View {
@@ -103,7 +113,7 @@ struct AirBeepRootView: View {
 
             Text("Call Recording Tone")
                 .font(.title2.bold())
-            Text("Back up the original disclosure tones, then silence them. Restore the originals at any time.")
+            Text("Silence the call-recording disclosure tones and restore the originals at any time.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -197,18 +207,45 @@ struct AirBeepRootView: View {
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
     }
 
-    private func busyWarning(message: String) -> some View {
-        Label {
-            Text(message)
-                .font(.headline)
-        } icon: {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.red)
+    /// Lock and unlock are separate from the tone actions: locking is never
+    /// done as a side effect of silencing, and the lock state is only known
+    /// after one of the operations queried the device.
+    private var fileLock: some View {
+        VStack(spacing: 14) {
+            Button(role: .destructive) {
+                confirmingLock = true
+            } label: {
+                Label("Lock tone files", systemImage: "lock.fill")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .disabled(service.isBusy)
+
+            Button {
+                Task { await service.unlockTones() }
+            } label: {
+                Label("Unlock tone files", systemImage: "lock.open.fill")
+                    .font(.subheadline)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .disabled(service.isBusy)
+
+            if let locked = service.toneFilesLocked {
+                Label(
+                    locked
+                        ? String(localized: "The tone files are locked.")
+                        : String(localized: "The tone files are not locked."),
+                    systemImage: locked ? "lock.fill" : "lock.open.fill"
+                )
+                .font(.footnote)
+                .foregroundStyle(locked ? Color.red : Color.secondary)
+            }
         }
-        .foregroundStyle(.primary)
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(Color.red.opacity(0.12), in: .rect(cornerRadius: 16))
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
     }
 
     private var details: some View {

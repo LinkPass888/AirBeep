@@ -1,6 +1,5 @@
 import Combine
 import Foundation
-import UIKit
 
 enum CallRecordingToneError: LocalizedError {
     case unsupported
@@ -15,6 +14,8 @@ enum CallRecordingToneError: LocalizedError {
     case languageRestoreRequired
     case nothingToBackup
     case backupIncomplete
+    case fileLockFailed(String, String)
+    case toneFilesLocked
 
     var errorDescription: String? {
         switch self {
@@ -42,6 +43,10 @@ enum CallRecordingToneError: LocalizedError {
             String(localized: "The tones on this device are already silent, so there are no originals left to back up. Change the system language once (Settings › General › Language & Region) to force iOS to regenerate them, then try again.")
         case .backupIncomplete:
             String(localized: "Only some of the original tones could be read, so the backup is incomplete. The rest can still be recovered by changing the system language once.")
+        case .fileLockFailed(let name, let reason):
+            String(format: String(localized: "Could not change the lock on %@: %@"), name, reason)
+        case .toneFilesLocked:
+            String(localized: "The tone files are locked. Unlock them before silencing or restoring the tones.")
         }
     }
 }
@@ -81,7 +86,11 @@ final class CallRecordingToneService: ObservableObject {
     /// Set by the manual tone-status check; the view shows it as an alert.
     /// Reading the tones is only ever done on explicit request.
     @Published private(set) var verificationMessage: String?
-    @Published private(set) var busyMessage: String?
+    /// `nil` until the device was last asked, `true` when at least one tone
+    /// file carried the user-immutable flag at that time. Like the tone state
+    /// it is only read by an explicit operation (lock, unlock, status check,
+    /// silence, restore), never automatically at launch.
+    @Published private(set) var toneFilesLocked: Bool?
 
     private struct ToneFile {
         let name: String
@@ -164,36 +173,34 @@ final class CallRecordingToneService: ObservableObject {
         defer { isBusy = false }
         AirBeepLog.shared.append("backupOriginalTones: start")
 
-        await withBusyScreen(String(localized: "Backing up original call recording tones")) { [self] in
-            do {
-                try ensureSupported()
+        do {
+            try ensureSupported()
 
-                let current = try await readTonesTolerant()
-                let silent = try silentTones()
-                // `readTonesTolerant` throws when nothing could be read, so a
-                // matching table here means the device really is silent.
-                if Self.tones(current, equal: silent, requireAll: false) {
-                    // Every readable tone is already the bundled silence, so
-                    // there are no originals left to save.
-                    throw CallRecordingToneError.nothingToBackup
-                }
-
-                try self.ensureBackup(current)
-                self.refreshBackupState()
-                guard self.backupReady else {
-                    // A required tone could not be read. What was read is
-                    // already saved; the language-change path still recovers
-                    // the rest (see .languageRestoreRequired).
-                    throw CallRecordingToneError.backupIncomplete
-                }
-
-                self.finishSuccess(
-                    String(localized: "The original recording tones were backed up. You can silence them now.")
-                )
-                AirBeepLog.shared.append("backupOriginalTones: success")
-            } catch {
-                self.reportOperationError(error)
+            let current = try await readTonesTolerant()
+            let silent = try silentTones()
+            // `readTonesTolerant` throws when nothing could be read, so a
+            // matching table here means the device really is silent.
+            if Self.tones(current, equal: silent, requireAll: false) {
+                // Every readable tone is already the bundled silence, so
+                // there are no originals left to save.
+                throw CallRecordingToneError.nothingToBackup
             }
+
+            try self.ensureBackup(current)
+            self.refreshBackupState()
+            guard self.backupReady else {
+                // A required tone could not be read. What was read is
+                // already saved; the language-change path still recovers
+                // the rest (see .languageRestoreRequired).
+                throw CallRecordingToneError.backupIncomplete
+            }
+
+            self.finishSuccess(
+                String(localized: "The original recording tones were backed up. You can silence them now.")
+            )
+            AirBeepLog.shared.append("backupOriginalTones: success")
+        } catch {
+            self.reportOperationError(error)
         }
     }
 
@@ -203,65 +210,64 @@ final class CallRecordingToneService: ObservableObject {
         defer { isBusy = false }
         AirBeepLog.shared.append("applySilentTone: start")
 
-        await withBusyScreen(String(localized: "Applying silence to call recording tones")) { [self] in
-            do {
-                try ensureSupported()
+        do {
+            try ensureSupported()
+            try await ensureTonesUnlocked()
 
-                let current = try await readTonesTolerant()
-                let silent = try silentTones()
-                if Self.tones(current, equal: silent, requireAll: true) {
-                    // Already silent. Reported as success without a write, and
-                    // without touching ToneBackupStateCache: nothing was
-                    // replaced in this run.
-                    self.refreshBackupState()
-                    self.finishSuccess(
-                        String(localized: "The recording tones are already silent.")
-                    )
-                    AirBeepLog.shared.append("applySilentTone: already silent")
-                    return
-                }
-
-                try self.ensureBackup(current)
+            let current = try await readTonesTolerant()
+            let silent = try silentTones()
+            if Self.tones(current, equal: silent, requireAll: true) {
+                // Already silent. Reported as success without a write, and
+                // without touching ToneBackupStateCache: nothing was
+                // replaced in this run.
                 self.refreshBackupState()
-                let haveBackup = self.backupReady
-                AirBeepLog.shared.append(
-                    "applySilentTone: backup complete=\(haveBackup), writing silence"
+                self.finishSuccess(
+                    String(localized: "The recording tones are already silent.")
                 )
-                if !haveBackup {
-                    // Reading a required tone failed and it was never backed up.
-                    // Proceed anyway: iOS regenerates the original disclosure
-                    // tones when the system language changes, which stays the
-                    // documented recovery path (see restoreSystemTone).
-                    AirBeepLog.shared.append(
-                        "applySilentTone: no complete backup; language change remains the recovery path"
+                AirBeepLog.shared.append("applySilentTone: already silent")
+                return
+            }
+
+            try self.ensureBackup(current)
+            self.refreshBackupState()
+            let haveBackup = self.backupReady
+            AirBeepLog.shared.append(
+                "applySilentTone: backup complete=\(haveBackup), writing silence"
+            )
+            if !haveBackup {
+                // Reading a required tone failed and it was never backed up.
+                // Proceed anyway: iOS regenerates the original disclosure
+                // tones when the system language changes, which stays the
+                // documented recovery path (see restoreSystemTone).
+                AirBeepLog.shared.append(
+                    "applySilentTone: no complete backup; language change remains the recovery path"
+                )
+            }
+
+            do {
+                let verified = try await self.writeTones(silent)
+                ToneBackupStateCache.save(!haveBackup)
+                if verified {
+                    self.finishSuccess(
+                        haveBackup
+                            ? String(localized: "The recording tones were silenced.")
+                            : String(localized: "The recording tones were silenced, but the originals could not be fully backed up. Change the system language once to get them back.")
+                    )
+                } else {
+                    // The write succeeded but the read-back could not
+                    // confirm it. Say so instead of claiming a verified
+                    // success, and point at the manual check.
+                    self.finishSuccess(
+                        String(localized: "The silence was written, but the result could not be verified automatically. Use \"Check tone status\" to confirm.")
                     )
                 }
-
-                do {
-                    let verified = try await self.writeTones(silent)
-                    ToneBackupStateCache.save(!haveBackup)
-                    if verified {
-                        self.finishSuccess(
-                            haveBackup
-                                ? String(localized: "The recording tones were silenced.")
-                                : String(localized: "The recording tones were silenced, but the originals could not be fully backed up. Change the system language once to get them back.")
-                        )
-                    } else {
-                        // The write succeeded but the read-back could not
-                        // confirm it. Say so instead of claiming a verified
-                        // success, and point at the manual check.
-                        self.finishSuccess(
-                            String(localized: "The silence was written, but the result could not be verified automatically. Use \"Check tone status\" to confirm.")
-                        )
-                    }
-                    AirBeepLog.shared.append("applySilentTone: success")
-                } catch {
-                    try? await self.writeTones(current)
-                    throw error
-                }
+                AirBeepLog.shared.append("applySilentTone: success")
             } catch {
-                self.reportOperationError(error)
+                try? await self.writeTones(current)
+                throw error
             }
+        } catch {
+            self.reportOperationError(error)
         }
     }
 
@@ -274,27 +280,26 @@ final class CallRecordingToneService: ObservableObject {
         defer { isBusy = false }
         AirBeepLog.shared.append("verifyToneStatus: start")
 
-        await withBusyScreen(String(localized: "Checking the recording tone status")) { [self] in
-            do {
-                try ensureSupported()
+        do {
+            try ensureSupported()
+            toneFilesLocked = try? await readToneLockState()
 
-                let current = try await readTonesTolerant()
-                let silent = try silentTones()
+            let current = try await readTonesTolerant()
+            let silent = try silentTones()
 
-                if Self.tones(current, equal: silent, requireAll: false) {
-                    verificationMessage = String(
-                        localized: "The recording tones are silenced on this device."
-                    )
-                    AirBeepLog.shared.append("verifyToneStatus: silenced")
-                } else {
-                    verificationMessage = String(
-                        localized: "The original recording tones are still in place; the silence has not taken effect."
-                    )
-                    AirBeepLog.shared.append("verifyToneStatus: originals")
-                }
-            } catch {
-                reportOperationError(error)
+            if Self.tones(current, equal: silent, requireAll: false) {
+                verificationMessage = String(
+                    localized: "The recording tones are silenced on this device."
+                )
+                AirBeepLog.shared.append("verifyToneStatus: silenced")
+            } else {
+                verificationMessage = String(
+                    localized: "The original recording tones are still in place; the silence has not taken effect."
+                )
+                AirBeepLog.shared.append("verifyToneStatus: originals")
             }
+        } catch {
+            reportOperationError(error)
         }
     }
 
@@ -304,67 +309,157 @@ final class CallRecordingToneService: ObservableObject {
         defer { isBusy = false }
         AirBeepLog.shared.append("restoreSystemTone: start")
 
-        await withBusyScreen(String(localized: "Restoring original call recording tones")) { [self] in
-            do {
-                try ensureSupported()
+        do {
+            try ensureSupported()
+            try await ensureTonesUnlocked()
 
-                let current = try await readTonesTolerant()
-                let silent = try silentTones()
-                let backups = try? self.readBackupsTolerant()
+            let current = try await readTonesTolerant()
+            let silent = try silentTones()
+            let backups = try? self.readBackupsTolerant()
 
-                guard let backups, self.isCompleteRequiredBackup(backups) else {
-                    // No usable backup. If we never silenced without one, the
-                    // tones were never changed and are already original.
-                    guard ToneBackupStateCache.load() else {
-                        self.refreshBackupState()
-                        self.finishSuccess(
-                            String(localized: "The original recording tones are already in place.")
-                        )
-                        AirBeepLog.shared.append("restoreSystemTone: no backup, already original")
-                        return
-                    }
-                    // We silenced without a backup. A readable tone that is not
-                    // the bundled silence means iOS already regenerated the
-                    // original disclosure audio.
-                    if !Self.tones(current, equal: silent, requireAll: false) {
-                        ToneBackupStateCache.save(false)
-                        self.refreshBackupState()
-                        self.finishSuccess(
-                            String(localized: "The original recording tones were restored.")
-                        )
-                        AirBeepLog.shared.append("restoreSystemTone: originals already regenerated")
-                        return
-                    }
-                    throw CallRecordingToneError.languageRestoreRequired
-                }
-
-                if Self.tones(current, equal: backups, requireAll: true) {
-                    ToneBackupStateCache.save(false)
+            guard let backups, self.isCompleteRequiredBackup(backups) else {
+                // No usable backup. If we never silenced without one, the
+                // tones were never changed and are already original.
+                guard ToneBackupStateCache.load() else {
                     self.refreshBackupState()
                     self.finishSuccess(
                         String(localized: "The original recording tones are already in place.")
                     )
-                    AirBeepLog.shared.append("restoreSystemTone: already original")
+                    AirBeepLog.shared.append("restoreSystemTone: no backup, already original")
                     return
                 }
-
-                do {
-                    AirBeepLog.shared.append("restoreSystemTone: writing original from backup")
-                    try await writeTones(backups)
+                // We silenced without a backup. A readable tone that is not
+                // the bundled silence means iOS already regenerated the
+                // original disclosure audio.
+                if !Self.tones(current, equal: silent, requireAll: false) {
                     ToneBackupStateCache.save(false)
                     self.refreshBackupState()
                     self.finishSuccess(
                         String(localized: "The original recording tones were restored.")
                     )
-                    AirBeepLog.shared.append("restoreSystemTone: success")
-                } catch {
-                    try? await self.writeTones(current)
-                    throw error
+                    AirBeepLog.shared.append("restoreSystemTone: originals already regenerated")
+                    return
                 }
+                throw CallRecordingToneError.languageRestoreRequired
+            }
+
+            if Self.tones(current, equal: backups, requireAll: true) {
+                ToneBackupStateCache.save(false)
+                self.refreshBackupState()
+                self.finishSuccess(
+                    String(localized: "The original recording tones are already in place.")
+                )
+                AirBeepLog.shared.append("restoreSystemTone: already original")
+                return
+            }
+
+            do {
+                AirBeepLog.shared.append("restoreSystemTone: writing original from backup")
+                try await writeTones(backups)
+                ToneBackupStateCache.save(false)
+                self.refreshBackupState()
+                self.finishSuccess(
+                    String(localized: "The original recording tones were restored.")
+                )
+                AirBeepLog.shared.append("restoreSystemTone: success")
             } catch {
-                reportOperationError(error)
+                try? await self.writeTones(current)
+                throw error
+            }
+        } catch {
+            reportOperationError(error)
+        }
+    }
+
+    // MARK: - File lock
+
+    /// Sets the user-immutable flag on every tone file present. When a file
+    /// cannot be locked, the files locked so far are unlocked again so the
+    /// tones are never left half locked.
+    func lockTones() async {
+        await setToneLock(locked: true)
+    }
+
+    func unlockTones() async {
+        await setToneLock(locked: false)
+    }
+
+    private func setToneLock(locked: Bool) async {
+        guard !isBusy else { return }
+        isBusy = true
+        defer { isBusy = false }
+        AirBeepLog.shared.append("setToneLock: start locked=\(locked)")
+
+        do {
+            try ensureSupported()
+            try await applyToneLock(locked)
+            toneFilesLocked = try await readToneLockState()
+            finishSuccess(
+                locked
+                    ? String(localized: "The immutable flag was set on the tone files.")
+                    : String(localized: "The immutable flag was cleared on the tone files.")
+            )
+            AirBeepLog.shared.append("setToneLock: success locked=\(locked)")
+        } catch {
+            reportOperationError(error)
+        }
+    }
+
+    private func applyToneLock(_ locked: Bool) async throws {
+        var changed: [ToneFile] = []
+        do {
+            for file in files {
+                do {
+                    try await Hotd0gToneTransport.shared.setLocked(
+                        path: file.systemPath,
+                        locked: locked,
+                        displayName: file.name
+                    )
+                    changed.append(file)
+                } catch CallRecordingToneError.missingTone where file.optional {
+                    AirBeepLog.shared.append("setToneLock: optional tone \(file.name) is absent")
+                }
+            }
+        } catch {
+            if locked {
+                // Undo the partial lock so the tones are not half locked.
+                for file in changed {
+                    try? await Hotd0gToneTransport.shared.setLocked(
+                        path: file.systemPath,
+                        locked: false,
+                        displayName: file.name
+                    )
+                }
+            }
+            toneFilesLocked = (try? await readToneLockState()) ?? toneFilesLocked
+            throw error
+        }
+    }
+
+    /// Whether any tone file carries the user-immutable flag.
+    private func readToneLockState() async throws -> Bool {
+        var anyLocked = false
+        for file in files {
+            do {
+                if try await Hotd0gToneTransport.shared.isLocked(
+                    path: file.systemPath,
+                    displayName: file.name
+                ) {
+                    anyLocked = true
+                }
+            } catch CallRecordingToneError.missingTone where file.optional {
+                continue
             }
         }
+        return anyLocked
+    }
+
+    /// Refuses to write while any tone file is locked. The state is read from
+    /// the device first, so the button labels follow the real flag.
+    private func ensureTonesUnlocked() async throws {
+        let locked = try await readToneLockState()
+        toneFilesLocked = locked
+        if locked { throw CallRecordingToneError.toneFilesLocked }
     }
 
     private func refreshBackupState() {
@@ -375,19 +470,6 @@ final class CallRecordingToneService: ObservableObject {
         lastError = nil
         successMessage = message
     }
-
-    /// Keeps the screen awake and shows a warning banner while an operation
-    /// runs, then restores normal idle behaviour.
-    private func withBusyScreen(_ message: String, operation: @escaping () async -> Void) async {
-        busyMessage = message
-        UIApplication.shared.isIdleTimerDisabled = true
-        defer {
-            busyMessage = nil
-            UIApplication.shared.isIdleTimerDisabled = false
-        }
-        await operation()
-    }
-
 
     private func reportOperationError(_ error: Error) {
         // An incomplete backup is a partial success: what could be read is

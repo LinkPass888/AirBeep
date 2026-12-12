@@ -2,16 +2,17 @@
 
 > 🌍 **Languages:** English | [简体中文 (Simplified Chinese)](./README_zh-CN.md)
 
-AirBeep is an iOS utility that silences the built-in call-recording disclosure tones. Back up the original tones first, then silence the start and stop sounds with equal-length silence, and restore the originals from the backup whenever you want.
+AirBeep is an iOS utility that silences the built-in call-recording disclosure tones. The original tones are backed up automatically when they are first silenced, and can be restored from the backup whenever you want.
 
 
 ## Features
 
 - Separate actions: back up the original tones, silence them, and restore them — no ambiguous switch state.
-- The originals can be backed up before any change; the backup is kept and never overwritten.
+- The originals are backed up automatically before the first change; the backup is kept and never overwritten.
 - File read-back verification after every write.
 - One-tap restoration from the local backup.
 - English and Simplified Chinese UI.
+- Experimental: lock the tone files so the system keeps the current tones (see below).
 
 ## How it works
 
@@ -22,6 +23,14 @@ AirBeep uses the hotd0g sandbox escape to obtain access to the tone directory th
 - `/private/var/mobile/Library/CallServices/Greetings/default/StopDisclosure.caf`
 
 The replacement files are based on the silent assets from AirliftSilence and keep the original durations. Backups are stored in the app's Documents directory under `AirBeepBackups`.
+
+## Locking the tone files (experimental)
+
+The home screen has a separate **Lock tone files** action. It marks the tone files as immutable, which is meant to keep the system from replacing the tones that are currently in place.
+
+- Locking is a manual step; silencing the tones never locks them.
+- While the files are locked, silencing and restoring are refused until they are unlocked.
+- This has not been verified on a device. Whether the lock takes effect and whether the system honours it has to be confirmed by testing.
 
 ## Requirements
 

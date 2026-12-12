@@ -26,7 +26,7 @@ struct AirBeepAboutView: View {
 
                 Section("Introduction") {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand. Back up before the first change so the originals are always recoverable.")
+                        Text("AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand.")
                         Text("Supported system: \(SystemCompatibility.supportedRangeDescription)")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
@@ -34,6 +34,24 @@ struct AirBeepAboutView: View {
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }
+                }
+
+                Section("Open Source Acknowledgements") {
+                    acknowledgement(
+                        "AirliftSilence",
+                        url: "https://github.com/YiHoooong/AirliftSilence",
+                        detail: String(localized: "Silent tone assets and replacement research.")
+                    )
+                    acknowledgement(
+                        "hotd0g",
+                        url: "https://github.com/lostfnm/hotd0g",
+                        detail: String(localized: "Sandbox escape that grants AirBeep access to the tone files.")
+                    )
+                    acknowledgement(
+                        "Placard",
+                        url: "https://github.com/frs0n/placard",
+                        detail: String(localized: "Original iOS project that AirBeep is built on.")
+                    )
                 }
 
                 Section("Runtime Log") {
@@ -69,6 +87,25 @@ struct AirBeepAboutView: View {
                         dismiss()
                     }
                 }
+            }
+        }
+    }
+
+    /// One project row in the acknowledgements: its name, what it provides, and a
+    /// link to the repository.
+    private func acknowledgement(_ name: String, url: String, detail: String) -> some View {
+        Link(destination: URL(string: url)!) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name)
+                    Text(detail)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Image(systemName: "arrow.up.right")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
         }
     }

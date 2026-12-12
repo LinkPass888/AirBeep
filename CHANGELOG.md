@@ -21,6 +21,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   compared.
 - Errors now distinguish an unavailable XPC service from a denied file-access
   grant, with matching English and Simplified Chinese messages.
+- The About page lists the open-source projects AirBeep builds on
+  (AirliftSilence, hotd0g, Placard) with links to their repositories.
+- **Experimental: lock the tone files.** A separate, risk-labelled action marks
+  the tone files as immutable (`UF_IMMUTABLE`), which is meant to keep the
+  system from replacing the current tones. Locking is never done as a side
+  effect of silencing, silence and restore refuse to run while the files are
+  locked, and an unlock action is offered next to it. This has not been
+  verified on a device.
 
 ### English / Removed
 - The airlift transport, the vendored AirliftFFI framework, and the
@@ -41,6 +49,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   仍会回读比对。
 - 错误提示会区分“XPC 服务不可用”与“未获得文件访问权限”，并提供对应的中英文
   文案。
+- 软件介绍页新增“开源项目致谢”，列出 AirBeep 所基于的开源项目
+  （AirliftSilence、hotd0g、Placard）及其仓库链接。
+- **实验性功能：锁定提示音文件。** 独立的带风险提示的操作，将提示音文件标记为
+  不可变（`UF_IMMUTABLE`），使系统无法更改当前提示音。锁定不会作为静音的附带
+  操作执行；文件锁定期间静音和恢复会拒绝运行，旁边提供解锁操作。该功能尚未在
+  真机验证。
 
 ### 中文 / 移除
 - airlift 传输层、内置的 AirliftFFI 框架和 ZIPFoundation 包引用。
