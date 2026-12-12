@@ -4,6 +4,30 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.3] - 2026-12-12
+
+### English / Added
+- **Dark app icon.** The icon now follows the system appearance, with a
+  redesigned glyph.
+- Open-source acknowledgements now include WCLab.
+
+### English / Improved
+- **No Siri entitlement needed, any certificate works, including
+  self-signed.** Connection attempts are retried with the known combinations
+  before reporting failure.
+
+---
+
+### 中文 / 新增
+- **深色图标。** 图标跟随系统外观，并重新设计了图形。
+- 开源项目致谢新增 WCLab。
+
+### 中文 / 优化
+- **不再需要 Siri 权限，不挑证书，自签也能用。** 连接失败时先按已知
+  组合自动重试，仍失败才报错。
+
+---
+
 ## [3.0.2] - 2026-12-12
 
 ### English / Added
