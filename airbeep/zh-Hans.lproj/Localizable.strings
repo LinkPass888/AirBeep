@@ -39,9 +39,9 @@
 "Lock Tone Files?" = "锁定提示音文件？";
 "Lock" = "锁定";
 "Cancel" = "取消";
-"Lock tone files" = "写入后锁定缓存（防系统写回）";
-"The tone files are locked." = "提示音文件已锁定。";
-"The tone files are not locked." = "提示音文件未锁定。";
+"Lock tone files" = "锁定缓存";
+"The tone files are locked." = "已锁定，防系统写回。";
+"The tone files are not locked." = "未锁定，锁定后防系统写回。";
 "The immutable flag was set on the tone files." = "已为提示音文件设置不可变标志。";
 "The immutable flag was cleared on the tone files." = "已清除提示音文件的不可变标志。";
 "The tone files are locked. Unlock them before silencing or restoring the tones." = "提示音文件已锁定，请先解锁再静音或恢复提示音。";
@@ -63,3 +63,4 @@
 "Refresh" = "刷新";
 "Reference implementation and research." = "参考实现与研究。";
 "Always unlock the cache before uninstalling the app." = "卸载软件前一定要先解锁缓存。";
+"Could not detect the current tone state, so the switches are unavailable." = "无法检测当前提示音状态，开关暂时不可用。";

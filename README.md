@@ -7,12 +7,13 @@ AirBeep is an iOS utility that silences the built-in call-recording disclosure t
 
 ## Features
 
-- Separate actions: back up the original tones, silence them, and restore them — no ambiguous switch state.
-- The originals are backed up automatically before the first change; the backup is kept and never overwritten.
+- Two switches on the home screen: **Silence recording tones** and **Lock cache**.
+- The current tone and lock state are detected automatically on launch and when returning to the foreground; the switches always show the real state.
+- The originals are backed up automatically before the first change; turning the silence switch off restores them from the backup.
 - File read-back verification after every write.
-- One-tap restoration from the local backup.
+- Built-in log viewer (About page) with error highlighting, an errors-only filter, and export, so failures can be attributed to the signature, the system, or AirBeep.
+- Dark app icon that follows the system appearance.
 - English and Simplified Chinese UI.
-- Experimental: lock the tone files so the system keeps the current tones (see below).
 
 ## How it works
 
@@ -24,12 +25,13 @@ AirBeep uses the hotd0g sandbox escape to obtain access to the tone directory th
 
 The replacement files are based on the silent assets from AirliftSilence and keep the original durations. Backups are stored in the app's Documents directory under `AirBeepBackups`.
 
-## Locking the tone files (experimental)
+## Locking the cache (experimental)
 
-The home screen has a separate **Lock tone files** action. It marks the tone files as immutable, which is meant to keep the system from replacing the tones that are currently in place.
+The **Lock cache** switch marks the tone files as immutable, which is meant to keep the system from replacing the tones that are currently in place. After locking, changing the system language will not restore the original tones either.
 
 - Locking is a manual step; silencing the tones never locks them.
-- While the files are locked, silencing and restoring are refused until they are unlocked.
+- While locked, silencing and restoring are refused until you unlock.
+- **Always unlock the cache before uninstalling the app.**
 
 ## Requirements
 
@@ -50,6 +52,7 @@ For an unsigned IPA, run the `Release unsigned IPA` workflow in GitHub Actions. 
 
 - [AirliftSilence](https://github.com/YiHoooong/AirliftSilence) for the silent tone assets and replacement research.
 - [hotd0g](https://github.com/lostfnm/hotd0g) by Simon Münch (lostfnm) for the sandbox escape used to access the tone files.
+- [WCLab](https://github.com/huami1314/WCLab) for reference implementation and research.
 
 ## License
 

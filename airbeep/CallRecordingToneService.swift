@@ -84,6 +84,9 @@ final class CallRecordingToneService: ObservableObject {
     /// silence switch, so it is refreshed quietly when the home screen
     /// appears and after every operation that knows the outcome.
     @Published private(set) var toneSilenced: Bool?
+    /// Why the last automatic detection failed, shown on the home screen
+    /// so greyed-out switches explain themselves. Cleared on success.
+    @Published private(set) var detectionFailure: String?
 
     private struct ToneFile {
         let name: String
@@ -156,10 +159,12 @@ final class CallRecordingToneService: ObservableObject {
             let current = try await readTonesTolerant()
             let silent = try silentTones()
             toneSilenced = Self.tones(current, equal: silent, requireAll: false)
+            detectionFailure = nil
             AirBeepLog.shared.append(
                 "refreshDeviceState: silenced=\(String(describing: toneSilenced)) locked=\(String(describing: toneFilesLocked))"
             )
         } catch {
+            detectionFailure = error.localizedDescription
             AirBeepLog.shared.append("refreshDeviceState: failed (\(error.localizedDescription))")
         }
     }

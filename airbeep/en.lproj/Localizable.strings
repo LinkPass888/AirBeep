@@ -39,9 +39,9 @@
 "Lock Tone Files?" = "Lock Tone Files?";
 "Lock" = "Lock";
 "Cancel" = "Cancel";
-"Lock tone files" = "Lock cache after writing (prevent system write-back)";
-"The tone files are locked." = "The tone files are locked.";
-"The tone files are not locked." = "The tone files are not locked.";
+"Lock tone files" = "Lock cache";
+"The tone files are locked." = "Locked, preventing system write-back.";
+"The tone files are not locked." = "Not locked. Locking prevents system write-back.";
 "The immutable flag was set on the tone files." = "The immutable flag was set on the tone files.";
 "The immutable flag was cleared on the tone files." = "The immutable flag was cleared on the tone files.";
 "The tone files are locked. Unlock them before silencing or restoring the tones." = "The tone files are locked. Unlock them before silencing or restoring the tones.";
@@ -63,3 +63,4 @@
 "Refresh" = "Refresh";
 "Reference implementation and research." = "Reference implementation and research.";
 "Always unlock the cache before uninstalling the app." = "Always unlock the cache before uninstalling the app.";
+"Could not detect the current tone state, so the switches are unavailable." = "Could not detect the current tone state, so the switches are unavailable.";

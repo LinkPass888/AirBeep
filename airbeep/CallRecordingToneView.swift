@@ -5,6 +5,7 @@ struct AirBeepRootView: View {
     @StateObject private var service = CallRecordingToneService.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var showingAbout = false
+    @State private var showingLog = false
     @State private var confirmingLock = false
 
     var body: some View {
@@ -14,6 +15,10 @@ struct AirBeepRootView: View {
                     header
                     if let successMessage = service.successMessage {
                         successBanner(message: successMessage)
+                    }
+                    if !service.isBusy, service.toneSilenced == nil,
+                       let failure = service.detectionFailure {
+                        detectionFailureBanner(message: failure)
                     }
                     controls
                     details
@@ -44,6 +49,9 @@ struct AirBeepRootView: View {
         }
         .sheet(isPresented: $showingAbout) {
             AirBeepAboutView()
+        }
+        .sheet(isPresented: $showingLog) {
+            NavigationStack { AirBeepLogView() }
         }
         .alert(
             "Operation Failed",
@@ -137,6 +145,22 @@ struct AirBeepRootView: View {
         }
         .padding(14)
         .background(Color.green.opacity(0.12), in: .rect(cornerRadius: 16))
+    }
+
+    private func detectionFailureBanner(message: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Could not detect the current tone state, so the switches are unavailable.", systemImage: "exclamationmark.triangle.fill")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.orange)
+            Text(message)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            Button("View Log") { showingLog = true }
+                .font(.subheadline.weight(.semibold))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Color.orange.opacity(0.12), in: .rect(cornerRadius: 16))
     }
 
     /// Every tone control in one card: the silence switch and the file-lock switch. The
@@ -250,6 +274,8 @@ struct AirBeepRootView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.body)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Text(subtitle)
                     .font(.footnote)
                     .foregroundStyle(.secondary)

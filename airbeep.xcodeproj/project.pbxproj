@@ -7,12 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		D1664C2D303161240037E861 /* Appicon.icon in Resources */ = {isa = PBXBuildFile; fileRef = D1664C2C303161240037E861 /* Appicon.icon */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		000000000000000000000120 /* airbeep.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = airbeep.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		D1664C2C303161240037E861 /* Appicon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Appicon.icon; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -35,7 +33,6 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
-				D1664C2C303161240037E861 /* Appicon.icon */,
 				000000000000000000000010 /* airbeep */,
 				000000000000000000000020 /* Products */,
 			);
@@ -109,7 +106,6 @@
 		000000000000000140000000 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			files = (
-				D1664C2D303161240037E861 /* Appicon.icon in Resources */,
 			);
 		};
 /* End PBXResourcesBuildPhase section */
@@ -258,7 +254,7 @@
 		000000000000000111000000 /* Debug configuration for PBXNativeTarget "airbeep" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Appicon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 17;
 				DEVELOPMENT_TEAM = 32SCVH99SP;
@@ -305,7 +301,7 @@
 		000000000000000112000000 /* Release configuration for PBXNativeTarget "airbeep" */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = Appicon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 17;
 				DEVELOPMENT_TEAM = 32SCVH99SP;
