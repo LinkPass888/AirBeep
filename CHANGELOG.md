@@ -4,6 +4,26 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.2] - 2026-12-12
+
+### English / Added
+- **Log browser.** The About page now opens the runtime log in the app:
+  error lines are highlighted, with an errors-only filter, refresh, and
+  export. When something fails, the log shows whether it is the signature,
+  the system, or AirBeep.
+- When the system connection fails, the log and the error message now report
+  the running signature, including whether the Siri entitlement is present.
+
+---
+
+### 中文 / 新增
+- **日志浏览。** 关于页可在应用内查看运行日志：错误行标红，可只看错误、
+  刷新和导出。出错时看日志即可判断是签名、系统还是 AirBeep 的问题。
+- 系统连接失败时，日志和错误提示会报告当前签名信息，包括 Siri 权限
+  是否存在。
+
+---
+
 ## [3.0.1] - 2026-12-12
 
 ### English / Fixed
