@@ -2,8 +2,18 @@ name: Release unsigned IPA
 
 on:
   push:
+    branches:
+      - main
     tags:
       - "v*"
+    # Documentation and tooling do not change the app bundle, so pushes that
+    # touch only these files skip the build. Tag pushes are never filtered.
+    paths-ignore:
+      - "**.md"
+      - "LICENSE"
+      - ".gitignore"
+      - "scripts/**"
+      - ".github/**"
   workflow_dispatch:
 
 permissions:
