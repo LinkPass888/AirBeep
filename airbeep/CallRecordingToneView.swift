@@ -155,6 +155,11 @@ struct AirBeepRootView: View {
             Text(message)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            if message.contains("carrier bookmark") {
+                Text("Try this: open the Files app, create any folder or file in iCloud Drive, then come back and try again.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             Button("View Log") { showingLog = true }
                 .font(.subheadline.weight(.semibold))
         }
