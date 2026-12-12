@@ -3,16 +3,19 @@ import UIKit
 
 struct AirBeepRootView: View {
     @StateObject private var service = CallRecordingToneService.shared
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showingAbout = false
     @State private var confirmingLock = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: 20) {
                     header
-                    toneActions
-                    fileLock
+                    if let successMessage = service.successMessage {
+                        successBanner(message: successMessage)
+                    }
+                    controls
                     details
                 }
                 .padding(20)
@@ -32,6 +35,12 @@ struct AirBeepRootView: View {
         }
         .onAppear {
             service.refresh()
+            Task { await service.refreshDeviceState() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await service.refreshDeviceState() }
+            }
         }
         .sheet(isPresented: $showingAbout) {
             AirBeepAboutView()
@@ -54,40 +63,6 @@ struct AirBeepRootView: View {
             Text(service.lastError ?? "")
         }
         .alert(
-            "Done",
-            isPresented: Binding(
-                get: { service.successMessage != nil },
-                set: { presented in
-                    if !presented {
-                        service.clearSuccess()
-                    }
-                }
-            )
-        ) {
-            Button("OK") {
-                service.clearSuccess()
-            }
-        } message: {
-            Text(service.successMessage ?? "")
-        }
-        .alert(
-            "Tone Status",
-            isPresented: Binding(
-                get: { service.verificationMessage != nil },
-                set: { presented in
-                    if !presented {
-                        service.clearVerification()
-                    }
-                }
-            )
-        ) {
-            Button("OK") {
-                service.clearVerification()
-            }
-        } message: {
-            Text(service.verificationMessage ?? "")
-        }
-        .alert(
             "Lock Tone Files?",
             isPresented: $confirmingLock
         ) {
@@ -101,27 +76,34 @@ struct AirBeepRootView: View {
     }
 
     private var header: some View {
-        VStack(spacing: 12) {
+        HStack(spacing: 16) {
             ZStack {
-                Circle()
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
                     .fill(.orange.gradient)
-                    .frame(width: 88, height: 88)
+                    .frame(width: 64, height: 64)
                 Image(systemName: "waveform.badge.mic")
-                    .font(.system(size: 38, weight: .semibold))
+                    .font(.system(size: 28, weight: .semibold))
                     .foregroundStyle(.white)
             }
 
-            Text("Call Recording Tone")
-                .font(.title2.bold())
-            Text("Silence the call-recording disclosure tones and restore the originals at any time.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-            Text(verbatim: versionLine)
-                .font(.footnote.monospacedDigit())
-                .foregroundStyle(.tertiary)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Call Recording Tone")
+                    .font(.title3.bold())
+                Text("Silence the call-recording disclosure tones and restore the originals at any time.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Text(verbatim: versionLine)
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(.tertiary)
+            }
+
+            Spacer(minLength: 0)
+
+            if service.isBusy {
+                ProgressView()
+            }
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// System version, then app name plus version, e.g.
@@ -133,7 +115,7 @@ struct AirBeepRootView: View {
         return "\(systemText)  AirBeep v\(appVersion)"
     }
 
-    /// Marketing version plus build number, e.g. `2.5.1 (9)`.
+    /// Marketing version plus build number, e.g. `3.0.0 (11)`.
     private var appVersion: String {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""
@@ -142,114 +124,152 @@ struct AirBeepRootView: View {
         return "\(version) (\(build))"
     }
 
-    /// Two independent actions instead of one switch: silence the tones, and
-    /// either back up the originals (when no backup exists yet) or restore
-    /// them. The current tone state is only shown through the manual status
-    /// check, so it never runs automatically.
-    private var toneActions: some View {
-        VStack(spacing: 14) {
+    private func successBanner(message: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "checkmark.circle.fill")
+                .foregroundStyle(.green)
+            Text(message)
+                .font(.subheadline)
+                .frame(maxWidth: .infinity, alignment: .leading)
             Button {
-                Task { await service.applySilentTone() }
+                service.clearSuccess()
             } label: {
-                Label("Silence recording tone", systemImage: "speaker.slash.fill")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .tint(.orange)
-            .disabled(service.isBusy)
-
-            if service.backupReady {
-                Button {
-                    Task { await service.restoreSystemTone() }
-                } label: {
-                    Label("Restore original tone", systemImage: "arrow.uturn.backward.circle.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .disabled(service.isBusy)
-            } else {
-                Button {
-                    Task { await service.backupOriginalTones() }
-                } label: {
-                    Label("Back Up Original Tones", systemImage: "square.and.arrow.down.fill")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
-                .disabled(service.isBusy)
-
-                Text("Original tones are backed up before the first change.")
-                    .font(.footnote)
+                Image(systemName: "xmark.circle.fill")
                     .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
             }
-
-            Button {
-                Task { await service.verifyToneStatus() }
-            } label: {
-                Label("Check tone status", systemImage: "checkmark.seal")
-                    .font(.subheadline)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .disabled(service.isBusy)
-
-            if service.isBusy {
-                ProgressView()
-            }
+            .accessibilityLabel("Dismiss")
         }
-        .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
+        .padding(14)
+        .background(Color.green.opacity(0.12), in: .rect(cornerRadius: 16))
     }
 
-    /// Lock and unlock are separate from the tone actions: locking is never
-    /// done as a side effect of silencing, and the lock state is only known
-    /// after one of the operations queried the device.
-    private var fileLock: some View {
-        VStack(spacing: 14) {
-            Button(role: .destructive) {
-                confirmingLock = true
-            } label: {
-                Label("Lock tone files", systemImage: "lock.fill")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
+    /// Every tone control in one card: the silence switch and the file-lock switch. The
+    /// switches follow the state read from the device; while that state is
+    /// unknown or an operation is running they are disabled rather than
+    /// showing a guessed position.
+    private var controls: some View {
+        VStack(spacing: 0) {
+            controlRow(
+                icon: "speaker.slash.fill",
+                tint: .orange,
+                title: "Silence recording tones",
+                subtitle: silenceSubtitle
+            ) {
+                Toggle("Silence recording tones", isOn: silenceBinding)
+                    .labelsHidden()
+                    .tint(.orange)
+                    .disabled(service.isBusy || service.toneSilenced == nil || service.toneFilesLocked == true)
             }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
-            .disabled(service.isBusy)
 
-            Button {
-                Task { await service.unlockTones() }
-            } label: {
-                Label("Unlock tone files", systemImage: "lock.open.fill")
-                    .font(.subheadline)
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.bordered)
-            .disabled(service.isBusy)
+            Divider().padding(.leading, 44)
 
-            if let locked = service.toneFilesLocked {
-                Label(
-                    locked
-                        ? String(localized: "The tone files are locked.")
-                        : String(localized: "The tone files are not locked."),
-                    systemImage: locked ? "lock.fill" : "lock.open.fill"
-                )
-                .font(.footnote)
-                .foregroundStyle(locked ? Color.red : Color.secondary)
+            controlRow(
+                icon: service.toneFilesLocked == true ? "lock.fill" : "lock.open.fill",
+                tint: .red,
+                title: "Lock tone files",
+                subtitle: lockSubtitle
+            ) {
+                Toggle("Lock tone files", isOn: lockBinding)
+                    .labelsHidden()
+                    .tint(.red)
+                    .disabled(service.isBusy || service.toneFilesLocked == nil)
             }
         }
-        .padding(16)
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
+        .padding(.horizontal, 16)
+        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 20))
+    }
+
+    private var silenceBinding: Binding<Bool> {
+        Binding(
+            get: { service.toneSilenced ?? false },
+            set: { silenced in
+                Task {
+                    if silenced {
+                        await service.applySilentTone()
+                    } else {
+                        await service.restoreSystemTone()
+                    }
+                }
+            }
+        )
+    }
+
+    private var lockBinding: Binding<Bool> {
+        Binding(
+            get: { service.toneFilesLocked ?? false },
+            set: { locked in
+                if locked {
+                    // Locking is destructive enough to confirm first; the
+                    // switch itself only moves once the state is read back.
+                    confirmingLock = true
+                } else {
+                    Task { await service.unlockTones() }
+                }
+            }
+        )
+    }
+
+    private var silenceSubtitle: String {
+        if service.toneFilesLocked == true {
+            return String(localized: "Locked. Unlock the tone files before changing the tones.")
+        }
+        switch service.toneSilenced {
+        case .some(true):
+            return String(localized: "The recording tones are silenced on this device.")
+        case .some(false):
+            return String(localized: "The original recording tones are still in place.")
+        case .none:
+            return String(localized: "Status unknown. Reopen AirBeep to detect it again.")
+        }
+    }
+
+    private var lockSubtitle: String {
+        switch service.toneFilesLocked {
+        case .some(true):
+            return String(localized: "The tone files are locked.")
+        case .some(false):
+            return String(localized: "The tone files are not locked.")
+        case .none:
+            return String(localized: "Status unknown. Reopen AirBeep to detect it again.")
+        }
+    }
+
+    private func controlRow<Trailing: View>(
+        icon: String,
+        tint: Color,
+        title: LocalizedStringKey,
+        subtitle: String,
+        @ViewBuilder trailing: () -> Trailing
+    ) -> some View {
+        HStack(spacing: 12) {
+            rowIcon(icon, tint: tint)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                    .font(.body)
+                Text(subtitle)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer(minLength: 8)
+
+            trailing()
+        }
+        .padding(.vertical, 12)
+    }
+
+    private func rowIcon(_ systemName: String, tint: Color) -> some View {
+        Image(systemName: systemName)
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: 32, height: 32)
+            .background(tint.gradient, in: .rect(cornerRadius: 8))
     }
 
     private var details: some View {
         VStack(alignment: .leading, spacing: 12) {
+            Label("Original tones are backed up before the first change.", systemImage: "archivebox")
             Label("Start and stop sounds are replaced with equal-length silence.", systemImage: "waveform.slash")
             Label("Changing the system language will force the original tones back.", systemImage: "globe")
             Label(
