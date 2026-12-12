@@ -50,7 +50,7 @@ struct AirBeepAboutView: View {
                     )
                 }
 
-                Section("Runtime Log") {
+                Section {
                     NavigationLink {
                         AirBeepLogView()
                     } label: {
@@ -71,6 +71,8 @@ struct AirBeepAboutView: View {
                     } label: {
                         Label("Clear Log", systemImage: "trash")
                     }
+                } header: {
+                    Text("Runtime Log")
                 } footer: {
                     Text("Logs include file access and tone operations. When something fails, the log shows whether it is the signature, the system, or AirBeep.")
                 }
