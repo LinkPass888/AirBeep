@@ -14,7 +14,7 @@
 "The original recording tones are already in place." = "当前已是原始录音提示音。";
 "The original recording tones were restored." = "原始录音提示音已恢复。";
 "This device or system version is not supported." = "当前设备或系统版本不受支持。";
-"The system service that grants access to the recording tones is unavailable: %@" = "授予录音提示音访问权限的系统服务不可用：%@";
+"The system service that grants access to the recording tones is unavailable: %@. A common cause is a signature without the Siri entitlement (com.apple.developer.siri)." = "授予录音提示音访问权限的系统服务不可用：%@。常见原因是签名未包含 Siri 权限（com.apple.developer.siri）。";
 "Could not obtain access to the recording tone files: %@" = "无法获取录音提示音文件的访问权限：%@";
 "Could not read %@: %@" = "无法读取 %@：%@";
 "Could not write %@: %@" = "无法写入 %@：%@";
