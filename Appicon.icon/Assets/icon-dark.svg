@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <path d="M 268 392 A 272 225 0 0 0 756 392" fill="none" stroke="#E8EAEE" stroke-width="90"/>
-  <rect x="150" y="210" width="240" height="260" rx="75" fill="#E8EAEE"/>
-  <rect x="634" y="210" width="240" height="260" rx="75" fill="#E8EAEE"/>
-  <rect x="205" y="285" width="130" height="60" rx="30" fill="#C6CAD2"/>
-  <rect x="689" y="285" width="130" height="60" rx="30" fill="#C6CAD2"/>
-  <polyline points="260,740 355,740 420,635 505,845 585,615 655,775 725,775" fill="none" stroke="#409CFF" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="790" cy="775" r="40" fill="#FF453A"/>
-</svg>
