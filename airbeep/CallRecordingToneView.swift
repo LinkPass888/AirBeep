@@ -278,6 +278,7 @@ struct AirBeepRootView: View {
                 "The periodic tone during a long recording lives on the read-only system volume and cannot be replaced.",
                 systemImage: "bell.slash"
             )
+            Label("Always unlock the cache before uninstalling the app.", systemImage: "lock.open")
         }
         .font(.footnote)
         .foregroundStyle(.secondary)
