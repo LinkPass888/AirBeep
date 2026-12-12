@@ -39,9 +39,6 @@
     }
   ],
   "supported-platforms": {
-    "circles": [
-      "watchOS"
-    ],
     "squares": "shared"
   },
   "fill-specializations": [
