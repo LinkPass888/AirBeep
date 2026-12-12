@@ -13,9 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   LocalStorage provider to obtain access to the tone directory. The airlift
   transport, the LocalDevVPN loopback, the pairing file, and the Wi-Fi
   requirement are gone.
-- The supported range is now **iOS/iPadOS 18.1 – 27.3 RC**; anything later is
-  rejected. The 27.3 RC reports the same version number as the release, so
-  27.3.0 is accepted and 27.3.1 or later is not.
+- The supported range is now **iOS/iPadOS 18.1 – 27.3 RC**; anything above 27.3
+  is rejected. The 27.3 RC reports the same version number as the release, so
+  both are covered.
 - Files are read and written one at a time. The backup, silence, restore, and
   tone-status flows are unchanged, and every write is still read back and
   compared.
@@ -35,8 +35,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   应用连接 VoiceShortcuts XPC 服务，再通过 LocalStorage provider 解析伪造的
   bookmark，获得提示音目录的访问权限。airlift 传输、LocalDevVPN 回环、配对
   文件和 Wi-Fi 依赖均已移除。
-- 支持范围调整为 **iOS/iPadOS 18.1 – 27.3 RC**，更高版本将被拒绝。27.3 的
-  RC 与正式版系统版本号相同，因此只放行 27.3.0，27.3.1 及更高版本不支持。
+- 支持范围调整为 **iOS/iPadOS 18.1 – 27.3 RC**，高于 27.3 的版本将被拒绝。
+  27.3 的 RC 与正式版系统版本号相同，两者都支持。
 - 逐个文件读取和写入；备份、静音、恢复和状态校验流程保持不变，每次写入后
   仍会回读比对。
 - 错误提示会区分“XPC 服务不可用”与“未获得文件访问权限”，并提供对应的中英文

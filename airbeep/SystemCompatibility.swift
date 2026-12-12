@@ -1,8 +1,8 @@
 import Foundation
 
 /// Supported system range follows the hotd0g sandbox escape: iOS/iPadOS 18.1
-/// through 27.3 RC. The 27.3 RC reports the same version number as the release,
-/// so 27.3.0 is accepted; anything later, including a 27.3.1 patch, is rejected.
+/// through 27.3. The 27.3 RC reports the same version number as the release, so
+/// both are accepted; anything above 27.3 is rejected.
 enum SystemCompatibility {
     static var isSupported: Bool {
         let version = ProcessInfo.processInfo.operatingSystemVersion
