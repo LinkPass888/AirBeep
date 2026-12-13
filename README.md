@@ -36,7 +36,7 @@ The **Lock cache** switch marks the tone files as immutable, which is meant to k
 ## Requirements
 
 - A physical iPhone or iPad running one of the supported iOS/iPadOS releases:
-  - **iOS/iPadOS 18.1 – 27.3 RC** — later versions are untested, but not blocked.
+  - **iOS/iPadOS 26.0 – 27.3 RC** — later versions are untested, but not blocked.
 - Xcode 27 or newer for local builds.
 - The provided GitHub Actions workflow builds an unsigned IPA in the cloud.
 
