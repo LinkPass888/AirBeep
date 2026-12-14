@@ -23,7 +23,7 @@
 "The bundled silent tones are missing." = "The bundled silent tones are missing.";
 "Could not verify %@ after writing." = "Could not verify %@ after writing.";
 "The original tones were not backed up before they were replaced. Change the system language once (Settings › General › Language & Region) to force iOS to regenerate the original tones, then reopen AirBeep." = "The original tones were not backed up before they were replaced. Change the system language once (Settings › General › Language & Region) to force iOS to regenerate the original tones, then reopen AirBeep.";
-"iOS/iPadOS 18.1–27.3 RC" = "iOS/iPadOS 18.1–27.3 RC";
+"iOS/iPadOS 26.0–27.3 RC" = "iOS/iPadOS 26.0–27.3 RC";
 "AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand." = "AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand.";
 "Supported system: %@" = "Supported system: %@";
 "Export Log" = "Export Log";
