@@ -9,14 +9,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### English / Changed
 - **System requirement raised to iOS/iPadOS 26.0.** Supported range is now
   iOS/iPadOS 26.0–27.3 RC; later versions are untested but not blocked.
-  Versions below 26.0 cannot install or run the app.
+  Versions below 26.0 cannot install or run the app. The hotd0g
+  vulnerability cannot access `/private/var/mobile/Library` on iOS 18;
+  on iOS 18.1–18.7, use the old airlift-based
+  [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2) instead.
 
 ---
 
 ### 中文 / 变更
 - **系统要求提高到 iOS/iPadOS 26.0。** 支持范围改为
   iOS/iPadOS 26.0–27.3 RC，之后的版本未经测试但不拦截。
-  低于 26.0 的版本无法安装或运行。
+  低于 26.0 的版本无法安装或运行。hotd0g 漏洞在 iOS 18 上不支持
+  访问 `/private/var/mobile/Library`；iOS 18.1–18.7 推荐使用旧漏洞
+  airlift 的 [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2)。
 
 ---
 
