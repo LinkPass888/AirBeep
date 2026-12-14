@@ -23,7 +23,7 @@
 "The bundled silent tones are missing." = "应用内置的静音文件缺失。";
 "Could not verify %@ after writing." = "写入后无法校验 %@。";
 "The original tones were not backed up before they were replaced. Change the system language once (Settings › General › Language & Region) to force iOS to regenerate the original tones, then reopen AirBeep." = "替换前未能备份原始提示音。请前往“设置 › 通用 › 语言与地区”更改一次系统语言，强制 iOS 重新生成原始提示音，然后重新打开 AirBeep。";
-"iOS/iPadOS 18.1–27.3 RC" = "iOS/iPadOS 18.1–27.3 RC";
+"iOS/iPadOS 26.0–27.3 RC" = "iOS/iPadOS 26.0–27.3 RC";
 "AirBeep backs up the call-recording disclosure tones, silences them, and restores the originals on demand." = "AirBeep 可备份通话录音提示音、将其静音，并按需恢复原音。";
 "Supported system: %@" = "支持的系统：%@";
 "Export Log" = "导出日志";
