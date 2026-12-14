@@ -37,6 +37,7 @@ The **Lock cache** switch marks the tone files as immutable, which is meant to k
 
 - A physical iPhone or iPad running one of the supported iOS/iPadOS releases:
   - **iOS/iPadOS 26.0 – 27.3 RC** — later versions are untested, but not blocked.
+- **iCloud Drive must be turned on** for the system Files app. AirBeep reaches the tone files through an iCloud Drive path, so with iCloud Drive off every operation fails.
 - Xcode 27 or newer for local builds.
 - The provided GitHub Actions workflow builds an unsigned IPA in the cloud.
 

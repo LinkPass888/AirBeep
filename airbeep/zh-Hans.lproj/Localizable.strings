@@ -66,3 +66,5 @@
 "Could not detect the current tone state, so the switches are unavailable." = "无法检测当前提示音状态，开关暂时不可用。";
 "May Not Work" = "可能无法使用";
 "The certificate's application-identifier does not match the app's bundle identifier, so AirBeep may not work." = "签名的证书application-identifier与软件bundle identifier不一致，可能无法使用。";
+"Please turn on iCloud Drive for the Files app, then try again." = "请开启「文件」App 的 iCloud 云盘后再试。";
+"Please turn on iCloud Drive for the Files app." = "请开启「文件」App 的 iCloud 云盘。";

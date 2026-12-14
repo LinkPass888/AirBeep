@@ -4,6 +4,30 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.8] - 2026-12-15
+
+### English / Changed
+- **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the
+  tone files cannot be reached, the home screen again tells you to turn on
+  iCloud Drive for the Files app, and the note below the switches is back.
+- **Signature warning shows once.** The alert about a certificate
+  application-identifier that does not match the bundle id now appears on
+  first launch after install only, not every time the app opens.
+
+---
+
+### 中文 / 变更
+- **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音
+  文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。
+- **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，
+  改为安装后首次打开时提示，不再每次打开都弹。
+
+---
+
+**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）；需开启 iCloud 云盘 / iCloud Drive required。
+
+---
+
 ## [3.0.7] - 2026-12-14
 
 ### English / Added
@@ -11,14 +35,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the app's bundle id, a one-time alert says the two disagree and the app may
   not work.
 
-### English / Fixed
-- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could
-  not be built, every operation failed. It now falls back to the app's own
-  container as the carrier, so iCloud Drive is no longer required.
-
-### English / Removed
-- The iCloud Drive hints on the home screen and in the notes below the
-  switches, which are no longer needed.
+### English / Changed
+- **Still requires iCloud Drive.** An earlier revision of these notes said
+  AirBeep no longer needed iCloud Drive. That was wrong: with iCloud Drive
+  off, the tone files stay inaccessible. iCloud Drive must be turned on for
+  the system Files app.
 
 ---
 
@@ -26,13 +47,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **签名提醒。** 当签名的证书 application-identifier 与软件 bundle identifier
   不一致时，启动后会弹窗提示可能无法使用。
 
-### 中文 / 修复
-- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，
-  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，
-  不再需要开启 iCloud 云盘。
-
-### 中文 / 移除
-- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。
+### 中文 / 变更
+- **仍需开启 iCloud 云盘。** 本段日志曾写成 AirBeep 不再需要 iCloud 云盘，
+  这是错误的：iCloud 云盘关闭时无法访问提示音文件。请开启系统「文件」App
+  的 iCloud 云盘。
 
 ---
 

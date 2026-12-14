@@ -173,6 +173,11 @@ struct AirBeepRootView: View {
             Text(message)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+            if message.contains("carrier bookmark") {
+                Text("Please turn on iCloud Drive for the Files app, then try again.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             Button("View Log") { showingLog = true }
                 .font(.subheadline.weight(.semibold))
         }
@@ -323,6 +328,7 @@ struct AirBeepRootView: View {
                 systemImage: "bell.slash"
             )
             Label("Always unlock the cache before uninstalling the app.", systemImage: "lock.open")
+            Label("Please turn on iCloud Drive for the Files app.", systemImage: "icloud")
         }
         .font(.footnote)
         .foregroundStyle(.secondary)

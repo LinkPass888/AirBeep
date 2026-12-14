@@ -37,6 +37,7 @@ AirBeep 使用 hotd0g 沙盒逃逸，通过 VoiceShortcuts XPC 服务获得提�
 
 - 一台受支持的 iOS/iPadOS 系统的实体 iPhone 或 iPad：
   - **iOS/iPadOS 26.0 – 27.3 RC** —— 之后的版本未经测试，但不拦截。
+- **需要开启系统「文件」App 的 iCloud 云盘。** AirBeep 通过 iCloud 云盘的路径访问提示音文件，iCloud 云盘关闭时所有操作都会失败。
 - 本地构建需 Xcode 27 或更高版本。
 - 仓库提供的 GitHub Actions 工作流可在云端构建 unsigned IPA。
 

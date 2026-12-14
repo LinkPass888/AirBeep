@@ -180,9 +180,12 @@ final class CallRecordingToneService: ObservableObject {
         lastError = nil
     }
 
-    /// Checks the signature once per launch and warns when the certificate's
-    /// application-identifier belongs to another app id. Nothing is blocked:
-    /// the warning only explains why every operation may fail.
+    private static let signingWarningShownKey = "SigningWarningShown"
+
+    /// Checks the signature on every launch and logs the result. The alert is
+    /// shown once per install only: a mismatch persists until the app is
+    /// re-signed, so repeating it on every launch would only get in the way.
+    /// Nothing is blocked either way.
     func checkSignature() {
         guard signingWarning == nil else { return }
         let info = hd_signing_info() as? [String: Any] ?? [:]
@@ -194,6 +197,9 @@ final class CallRecordingToneService: ObservableObject {
         AirBeepLog.shared.append(
             "signing: the helper service compares the signed app id with the bundle id and may refuse the connection"
         )
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: Self.signingWarningShownKey) else { return }
+        defaults.set(true, forKey: Self.signingWarningShownKey)
         signingWarning = String(
             localized: "The certificate's application-identifier does not match the app's bundle identifier, so AirBeep may not work."
         )

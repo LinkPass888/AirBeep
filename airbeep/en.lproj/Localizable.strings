@@ -66,3 +66,5 @@
 "Could not detect the current tone state, so the switches are unavailable." = "Could not detect the current tone state, so the switches are unavailable.";
 "May Not Work" = "May Not Work";
 "The certificate's application-identifier does not match the app's bundle identifier, so AirBeep may not work." = "The certificate's application-identifier does not match the app's bundle identifier, so AirBeep may not work.";
+"Please turn on iCloud Drive for the Files app, then try again." = "Please turn on iCloud Drive for the Files app, then try again.";
+"Please turn on iCloud Drive for the Files app." = "Please turn on iCloud Drive for the Files app.";
