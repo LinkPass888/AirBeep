@@ -4,6 +4,22 @@ All notable changes to **AirBeep** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.0.6] - 2026-12-14
+
+### English / Changed
+- **System requirement raised to iOS/iPadOS 26.0.** Supported range is now
+  iOS/iPadOS 26.0–27.3 RC; later versions are untested but not blocked.
+  Versions below 26.0 cannot install or run the app.
+
+---
+
+### 中文 / 变更
+- **系统要求提高到 iOS/iPadOS 26.0。** 支持范围改为
+  iOS/iPadOS 26.0–27.3 RC，之后的版本未经测试但不拦截。
+  低于 26.0 的版本无法安装或运行。
+
+---
+
 ## [3.0.5] - 2026-12-13
 
 ### English / Improved
