@@ -127,7 +127,9 @@ final class CallRecordingToneService: ObservableObject {
             backupName: "StopDisclosure.caf",
             resourceName: "AirBeepStopSilence",
             resourceExtension: "caf",
-            optional: false
+            // Absent on some iOS 27 devices, or replaced by a directory
+            // by other tools; never blocks silencing (Facet v0.2.3).
+            optional: true
         )
     ]
 
@@ -247,7 +249,7 @@ final class CallRecordingToneService: ObservableObject {
             }
 
             do {
-                let verified = try await self.writeTones(silent)
+                let verified = try await self.writeTones(self.skippingUnreadableOptional(silent, current: current))
                 ToneBackupStateCache.save(!haveBackup)
                 toneSilenced = verified ? true : nil
                 if verified {
@@ -330,7 +332,7 @@ final class CallRecordingToneService: ObservableObject {
 
             do {
                 AirBeepLog.shared.append("restoreSystemTone: writing original from backup")
-                try await writeTones(backups)
+                try await writeTones(skippingUnreadableOptional(backups, current: current))
                 toneSilenced = false
                 ToneBackupStateCache.save(false)
                 self.refreshBackupState()
@@ -591,6 +593,23 @@ final class CallRecordingToneService: ObservableObject {
 
     private func backupURL(for file: ToneFile) -> URL {
         backupDirectory.appending(path: file.backupName)
+    }
+
+    /// Drops entries for optional tones that could not be read (absent,
+    /// or replaced by a directory): writing to those paths would either
+    /// invent a tone the system never shipped or fail on the directory
+    /// and roll back the whole operation.
+    private func skippingUnreadableOptional(_ tones: [Data?], current: [Data?]) -> [Data?] {
+        zip(files, tones).enumerated().map { index, pair in
+            let (file, data) = pair
+            guard file.optional, index < current.count, current[index] == nil else {
+                return data
+            }
+            AirBeepLog.shared.append(
+                "writeTones: skipping unreadable optional tone \(file.name)"
+            )
+            return nil
+        }
     }
 
     // MARK: - Writing
