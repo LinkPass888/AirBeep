@@ -64,5 +64,5 @@
 "Reference implementation and research." = "Reference implementation and research.";
 "Always unlock the cache before uninstalling the app." = "Always unlock the cache before uninstalling the app.";
 "Could not detect the current tone state, so the switches are unavailable." = "Could not detect the current tone state, so the switches are unavailable.";
-"Signature May Not Work" = "Signature May Not Work";
-"This build is signed with the application-identifier %@, but its bundle id is %@. The system service checks that these match, so AirBeep may not be able to read or change the tones. Re-sign with a bundle id that matches the certificate." = "This build is signed with the application-identifier %@, but its bundle id is %@. The system service checks that these match, so AirBeep may not be able to read or change the tones. Re-sign with a bundle id that matches the certificate.";
+"May Not Work" = "May Not Work";
+"The signed application-identifier does not match the bundle id, so AirBeep may not work." = "The signed application-identifier does not match the bundle id, so AirBeep may not work.";

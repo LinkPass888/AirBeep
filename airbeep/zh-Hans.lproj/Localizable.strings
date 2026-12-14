@@ -64,5 +64,5 @@
 "Reference implementation and research." = "参考实现与研究。";
 "Always unlock the cache before uninstalling the app." = "卸载软件前一定要先解锁缓存。";
 "Could not detect the current tone state, so the switches are unavailable." = "无法检测当前提示音状态，开关暂时不可用。";
-"Signature May Not Work" = "签名可能无法使用";
-"This build is signed with the application-identifier %@, but its bundle id is %@. The system service checks that these match, so AirBeep may not be able to read or change the tones. Re-sign with a bundle id that matches the certificate." = "这个包的签名 application-identifier 是 %@，但它的 bundle id 是 %@。系统服务会检查两者是否一致，因此 AirBeep 可能无法读取或修改提示音。请用与证书匹配的 bundle id 重新签名。";
+"May Not Work" = "可能无法使用";
+"The signed application-identifier does not match the bundle id, so AirBeep may not work." = "签名的 application-identifier 与 bundle id 不一致，可能无法使用。";

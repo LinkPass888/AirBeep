@@ -193,10 +193,7 @@ final class CallRecordingToneService: ObservableObject {
             "signing: the helper service compares the signed app id with the bundle id and may refuse the connection"
         )
         signingWarning = String(
-            format: String(
-                localized: "This build is signed with the application-identifier %@, but its bundle id is %@. The system service checks that these match, so AirBeep may not be able to read or change the tones. Re-sign with a bundle id that matches the certificate."
-            ),
-            appID, bundleID
+            localized: "The signed application-identifier does not match the bundle id, so AirBeep may not work."
         )
     }
 

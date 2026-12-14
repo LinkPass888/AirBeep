@@ -8,9 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### English / Added
 - **Signature warning.** If the signed application-identifier does not match
-  the app's bundle id, a one-time alert now says so, with both ids shown in
-  full. The system service compares exactly these two values and refuses the
-  connection when they differ.
+  the app's bundle id, a one-time alert says the two disagree and the app may
+  not work. The system service compares exactly these two values.
 
 ### English / Fixed
 - **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could
@@ -33,8 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### 中文 / 新增
 - **签名提醒。** 当签名的 application-identifier 与 App 的 bundle id 不一致时，
-  启动后会弹窗说明，两个 id 都完整显示。系统服务校验的正是这两项，
-  不一致时会直接拒绝连接。
+  启动后会弹窗提示可能无法使用。系统服务校验的正是这两项。
 
 ### 中文 / 修复
 - **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，

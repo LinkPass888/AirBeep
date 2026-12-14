@@ -72,7 +72,7 @@ struct AirBeepRootView: View {
             Text(service.lastError ?? "")
         }
         .alert(
-            "Signature May Not Work",
+            "May Not Work",
             isPresented: Binding(
                 get: { service.signingWarning != nil },
                 set: { presented in
