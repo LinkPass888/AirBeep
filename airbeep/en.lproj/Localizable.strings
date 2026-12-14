@@ -36,7 +36,7 @@
 "Open Source Acknowledgements" = "Open Source Acknowledgements";
 "Silent tone assets and replacement research." = "Silent tone assets and replacement research.";
 "Sandbox escape that grants AirBeep access to the tone files." = "Sandbox escape that grants AirBeep access to the tone files.";
-"Lock Tone Files?" = "Lock Tone Files?";
+"Lock Tone Files?" = "Lock cache?";
 "Lock" = "Lock";
 "Cancel" = "Cancel";
 "Lock tone files" = "Lock cache";
