@@ -65,4 +65,4 @@
 "Always unlock the cache before uninstalling the app." = "卸载软件前一定要先解锁缓存。";
 "Could not detect the current tone state, so the switches are unavailable." = "无法检测当前提示音状态，开关暂时不可用。";
 "May Not Work" = "可能无法使用";
-"The signed application-identifier does not match the bundle id, so AirBeep may not work." = "签名的 application-identifier 与 bundle id 不一致，可能无法使用。";
+"The certificate's application-identifier does not match the app's bundle identifier, so AirBeep may not work." = "签名的证书application-identifier与软件bundle identifier不一致，可能无法使用。";

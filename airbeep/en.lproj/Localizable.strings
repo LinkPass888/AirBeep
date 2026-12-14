@@ -65,4 +65,4 @@
 "Always unlock the cache before uninstalling the app." = "Always unlock the cache before uninstalling the app.";
 "Could not detect the current tone state, so the switches are unavailable." = "Could not detect the current tone state, so the switches are unavailable.";
 "May Not Work" = "May Not Work";
-"The signed application-identifier does not match the bundle id, so AirBeep may not work." = "The signed application-identifier does not match the bundle id, so AirBeep may not work.";
+"The certificate's application-identifier does not match the app's bundle identifier, so AirBeep may not work." = "The certificate's application-identifier does not match the app's bundle identifier, so AirBeep may not work.";
