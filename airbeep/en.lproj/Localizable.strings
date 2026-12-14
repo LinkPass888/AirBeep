@@ -64,5 +64,5 @@
 "Reference implementation and research." = "Reference implementation and research.";
 "Always unlock the cache before uninstalling the app." = "Always unlock the cache before uninstalling the app.";
 "Could not detect the current tone state, so the switches are unavailable." = "Could not detect the current tone state, so the switches are unavailable.";
-"Try this: open the Files app, create any folder or file in iCloud Drive, then come back and try again." = "Try this: open the Files app, create any folder or file in iCloud Drive, then come back and try again.";
-"Make sure iCloud Drive is turned on for the system Files app." = "Make sure iCloud Drive is turned on for the system Files app.";
+"Signature May Not Work" = "Signature May Not Work";
+"This build is signed with the application-identifier %@, but its bundle id is %@. The system service checks that these match, so AirBeep may not be able to read or change the tones. Re-sign with a bundle id that matches the certificate." = "This build is signed with the application-identifier %@, but its bundle id is %@. The system service checks that these match, so AirBeep may not be able to read or change the tones. Re-sign with a bundle id that matches the certificate.";

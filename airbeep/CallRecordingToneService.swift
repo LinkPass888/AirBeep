@@ -87,6 +87,11 @@ final class CallRecordingToneService: ObservableObject {
     /// Why the last automatic detection failed, shown on the home screen
     /// so greyed-out switches explain themselves. Cleared on success.
     @Published private(set) var detectionFailure: String?
+    /// Set when the signed application-identifier does not end with this app's
+    /// bundle id. siriactionsd checks exactly that and refuses the connection,
+    /// which otherwise looks like a broken system service. Only a warning:
+    /// nothing is blocked, because a wildcard profile can still work.
+    @Published private(set) var signingWarning: String?
 
     private struct ToneFile {
         let name: String
@@ -171,6 +176,32 @@ final class CallRecordingToneService: ObservableObject {
 
     func clearError() {
         lastError = nil
+    }
+
+    /// Checks the signature once per launch and warns when the certificate's
+    /// application-identifier belongs to another app id. Nothing is blocked:
+    /// the warning only explains why every operation may fail.
+    func checkSignature() {
+        guard signingWarning == nil else { return }
+        let info = hd_signing_info() as? [String: Any] ?? [:]
+        let mismatch = (info["bundleMismatch"] as? NSNumber)?.boolValue ?? false
+        let appID = info["applicationIdentifier"] as? String ?? "-"
+        let bundleID = info["bundleIdentifier"] as? String ?? "-"
+        AirBeepLog.shared.append("signing: appid=\(appID) bundle=\(bundleID) match=\(mismatch ? "no" : "yes")")
+        guard mismatch else { return }
+        AirBeepLog.shared.append(
+            "signing: the helper service compares the signed app id with the bundle id and may refuse the connection"
+        )
+        signingWarning = String(
+            format: String(
+                localized: "This build is signed with the application-identifier %@, but its bundle id is %@. The system service checks that these match, so AirBeep may not be able to read or change the tones. Re-sign with a bundle id that matches the certificate."
+            ),
+            appID, bundleID
+        )
+    }
+
+    func clearSigningWarning() {
+        signingWarning = nil
     }
 
     func clearSuccess() {

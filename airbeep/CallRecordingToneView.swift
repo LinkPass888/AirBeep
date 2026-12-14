@@ -40,6 +40,7 @@ struct AirBeepRootView: View {
         }
         .onAppear {
             service.refresh()
+            service.checkSignature()
             Task { await service.refreshDeviceState() }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -69,6 +70,23 @@ struct AirBeepRootView: View {
             }
         } message: {
             Text(service.lastError ?? "")
+        }
+        .alert(
+            "Signature May Not Work",
+            isPresented: Binding(
+                get: { service.signingWarning != nil },
+                set: { presented in
+                    if !presented {
+                        service.clearSigningWarning()
+                    }
+                }
+            )
+        ) {
+            Button("OK") {
+                service.clearSigningWarning()
+            }
+        } message: {
+            Text(service.signingWarning ?? "")
         }
         .alert(
             "Lock Tone Files?",
@@ -155,11 +173,6 @@ struct AirBeepRootView: View {
             Text(message)
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            if message.contains("carrier bookmark") {
-                Text("Try this: open the Files app, create any folder or file in iCloud Drive, then come back and try again.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
             Button("View Log") { showingLog = true }
                 .font(.subheadline.weight(.semibold))
         }
@@ -310,7 +323,6 @@ struct AirBeepRootView: View {
                 systemImage: "bell.slash"
             )
             Label("Always unlock the cache before uninstalling the app.", systemImage: "lock.open")
-            Label("Make sure iCloud Drive is turned on for the system Files app.", systemImage: "icloud")
         }
         .font(.footnote)
         .foregroundStyle(.secondary)

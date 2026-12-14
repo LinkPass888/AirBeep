@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [3.0.6] - 2026-12-14
 
+### English / Added
+- **Signature warning.** If the signed application-identifier does not match
+  the app's bundle id, a one-time alert now says so, with both ids shown in
+  full. The system service compares exactly these two values and refuses the
+  connection when they differ.
+
+### English / Fixed
+- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could
+  not be built, every operation failed. It now falls back to the app's own
+  container as the carrier, so iCloud Drive is no longer required.
+
+### English / Removed
+- The iCloud Drive hints on the home screen and in the notes below the
+  switches, which are no longer needed.
+
 ### English / Changed
 - **System requirement raised to iOS/iPadOS 26.0.** Supported range is now
   iOS/iPadOS 26.0–27.3 RC; later versions are untested but not blocked.
@@ -15,6 +30,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   [v2.5.2](https://github.com/LinkPass888/AirBeep/releases/tag/v2.5.2) instead.
 
 ---
+
+### 中文 / 新增
+- **签名提醒。** 当签名的 application-identifier 与 App 的 bundle id 不一致时，
+  启动后会弹窗说明，两个 id 都完整显示。系统服务校验的正是这两项，
+  不一致时会直接拒绝连接。
+
+### 中文 / 修复
+- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，
+  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，
+  不再需要开启 iCloud 云盘。
+
+### 中文 / 移除
+- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。
 
 ### 中文 / 变更
 - **系统要求提高到 iOS/iPadOS 26.0。** 支持范围改为
