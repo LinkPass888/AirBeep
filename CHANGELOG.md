@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [3.0.8] - 2026-12-15
 
+### English / Fixed
+- **Silencing no longer fails when a tone file is missing.** On some iOS 27
+  devices StopDisclosure.caf is absent or replaced by a folder; AirBeep now
+  skips unreadable optional files instead of failing and rolling back.
+
 ### English / Changed
 - **iCloud Drive hint restored.** AirBeep still needs iCloud Drive. When the
   tone files cannot be reached, the home screen again tells you to turn on
@@ -13,14 +18,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **Signature warning shows once.** The alert about a certificate
   application-identifier that does not match the bundle id now appears on
   first launch after install only, not every time the app opens.
+- Lock confirmation title unified to "Lock cache"; Chinese copy spacing fixed.
 
 ---
+
+### 中文 / 修复
+- **提示音文件缺失时静音不再失败。** 部分 iOS 27 设备上 StopDisclosure.caf
+  缺失或被换成目录，AirBeep 现在会跳过读不到的可选文件，不再静音失败回滚。
 
 ### 中文 / 变更
 - **恢复 iCloud 云盘提示。** AirBeep 仍需要开启 iCloud 云盘。无法访问提示音
   文件时，首页会重新提示开启「文件」App 的 iCloud 云盘，开关下方的提醒也已恢复。
 - **签名提醒只弹一次。** 证书 application-identifier 与 bundle id 不一致的弹窗，
   改为安装后首次打开时提示，不再每次打开都弹。
+- 锁定弹窗标题统一为「锁定缓存」，证书提示中文加空格。
 
 ---
 
