@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/LinkPass888/AirBeep/stargazers"><img src="https://img.shields.io/github/stars/LinkPass888/AirBeep?label=stars&color=0070F0" alt="Stars"></a>
-  <img src="https://img.shields.io/badge/iOS-26.0%20%E2%80%93%2027.3%20RC-F04030" alt="iOS 26.0 – 27.3 RC">
+  <img src="https://img.shields.io/badge/iOS-26.0%20%E2%80%93%2027.4%20Beta%201-F04030" alt="iOS 26.0 – 27.4 Beta 1">
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/LinkPass888/AirBeep?label=license&color=101020" alt="License"></a>
 </p>
 
@@ -51,7 +51,7 @@ AirBeep 使用 hotd0g 沙盒逃逸，通过 VoiceShortcuts XPC 服务获得提�
 ## 📋 系统要求
 
 - 一台受支持的 iOS/iPadOS 系统的实体 iPhone 或 iPad：
-  - **iOS/iPadOS 26.0 – 27.3 RC** —— 之后的版本未经测试，但不拦截。
+  - **iOS/iPadOS 26.0 – 27.4 Beta 1** —— 之后的版本未经测试，但不拦截。
 - **需要开启系统「文件」App 的 iCloud 云盘。** AirBeep 通过 iCloud 云盘的路径访问提示音文件，iCloud 云盘关闭时所有操作都会失败。
 - 本地构建需 Xcode 27 或更高版本。
 - 仓库提供的 GitHub Actions 工作流可在云端构建 unsigned IPA。

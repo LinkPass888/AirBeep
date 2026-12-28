@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/LinkPass888/AirBeep/stargazers"><img src="https://img.shields.io/github/stars/LinkPass888/AirBeep?label=stars&color=0070F0" alt="Stars"></a>
-  <img src="https://img.shields.io/badge/iOS-26.0%20%E2%80%93%2027.3%20RC-F04030" alt="iOS 26.0 – 27.3 RC">
+  <img src="https://img.shields.io/badge/iOS-26.0%20%E2%80%93%2027.4%20Beta%201-F04030" alt="iOS 26.0 – 27.4 Beta 1">
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/LinkPass888/AirBeep?label=license&color=101020" alt="License"></a>
 </p>
 
@@ -51,7 +51,7 @@ The **Lock cache** switch marks the tone files as immutable, which is meant to k
 ## 📋 Requirements
 
 - A physical iPhone or iPad running one of the supported iOS/iPadOS releases:
-  - **iOS/iPadOS 26.0 – 27.3 RC** — later versions are untested, but not blocked.
+  - **iOS/iPadOS 26.0 – 27.4 Beta 1** — later versions are untested, but not blocked.
 - **iCloud Drive must be turned on** for the system Files app. AirBeep reaches the tone files through an iCloud Drive path, so with iCloud Drive off every operation fails.
 - Xcode 27 or newer for local builds.
 - The provided GitHub Actions workflow builds an unsigned IPA in the cloud.
